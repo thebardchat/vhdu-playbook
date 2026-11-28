@@ -2,7 +2,7 @@
 
 Static, phone-first reference for the VHDU VampireHunters alliance in Last Z: Survival Shooter, State 788.
 
-https://thebardchat.github.io/vhu-playbook/
+https://thebardchat.github.io/vhdu-playbook/
 
 
 ## Preview
