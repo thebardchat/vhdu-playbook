@@ -96,13 +96,9 @@
   .skip:focus{transform:none}
   header{position:relative;overflow:hidden;text-align:left;border-top:0;padding:clamp(1.3rem,4vw,3.2rem) 1rem;background:linear-gradient(130deg,#231424,#161725 56%,#261929)}
   .header-art{position:absolute;inset:0;width:100%;height:100%;z-index:0;opacity:.8}
-  .header-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
+  .header-video{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:-1;opacity:0;transition:opacity 1.2s ease;pointer-events:none}
   .header-video.on{opacity:1}
-  header:has(.header-video.on)::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#1c121850 0%,#1c121833 45%,#1c121866 100%)}
-  header:has(.header-video.on) .hero p{color:#f1e8ea;text-shadow:0 1px 3px #000d,0 2px 14px #000b}
-  header:has(.header-video.on) .logo{filter:drop-shadow(0 2px 8px #000a)}
-  .snd{position:absolute;right:.8rem;top:5.2rem;z-index:2;min-height:3.1rem;padding:.6rem 1.15rem;border-radius:999px;border:2px solid #ffe9a8;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;font:800 1.05rem/1 inherit;font-family:inherit;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 18px #000b,0 0 0 0 #ff4d5eaa;animation:snd-pulse 1.8s ease-out infinite}
-  @media(min-width:48rem){.snd{top:1rem;right:1rem}}
+  .snd{position:fixed;right:.7rem;top:.7rem;z-index:50;min-height:3.1rem;padding:.6rem 1.15rem;border-radius:999px;border:2px solid #ffe9a8;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;font:800 1.05rem/1 inherit;font-family:inherit;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 18px #000b,0 0 0 0 #ff4d5eaa;animation:snd-pulse 1.8s ease-out infinite}
   @keyframes snd-pulse{to{box-shadow:0 4px 18px #000b,0 0 0 14px #ff4d5e00}}
   @media(prefers-reduced-motion:reduce){.snd{animation:none}}
   .snd[hidden]{display:none}
@@ -236,6 +232,18 @@
   .unofficial span{display:block;margin-top:.4rem;font-size:clamp(1rem,3.6vw,1.2rem);color:var(--text)}
   @media(max-width:26rem){.unofficial{flex-direction:column;text-align:center}}
   @media(max-width:26rem){.attack-fab{right:.7rem;bottom:.7rem;padding:.6rem .85rem;font-size:.86rem}}
+  /* Trailer shows behind the whole page: panels turn see-through so it can be seen as you scroll */
+  html.vid body{background:transparent}
+  html.vid header{background:transparent}
+  html.vid .header-art{opacity:.55}
+  html.vid header .hero p{color:#f6eeef;text-shadow:0 1px 3px #000d,0 2px 14px #000b}
+  html.vid .logo{filter:drop-shadow(0 2px 8px #000a)}
+  html.vid section,html.vid #rule{background:#1b1217a3}
+  html.vid .box,html.vid .guide-grid article,html.vid .route li,html.vid .glossary div{background:#150e13b8}
+  html.vid nav{background:#150e13d9}
+  html.vid footer{background:#100b0ed0}
+  @supports((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){html.vid section{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}}
+  @media(max-width:47.99rem){html.vid .logo{padding-right:8.4rem}}
 </style>
 </head>
 <body>
@@ -262,9 +270,9 @@
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.500L12 3l9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500L12 12l9-4.500M12 12v9"/></symbol>
 </svg>
 
+<video class="header-video" id="heroVideo" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-mp4="assets/trailer.mp4"></video>
 <a class="skip" href="#main">Skip to playbook</a>
 <header>
-  <video class="header-video" id="heroVideo" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-mp4="assets/trailer.mp4"></video>
   <button type="button" class="snd" id="heroSnd" hidden>&#128266; Unmute</button>
   <svg class="header-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <title>Decorative moon and bats</title>
@@ -820,13 +828,8 @@ We are stronger when we work together.</textarea>
     var b=document.getElementById('heroSnd');
     // Browsers only allow sound after a tap, so the Unmute button is that tap. Once used, it is removed for good.
     b.addEventListener('click',function(){v.muted=false;v.volume=1;var q=v.play();if(q&&q.catch)q.catch(function(){});b.hidden=true;b.parentNode&&b.parentNode.removeChild(b);});
-    v.addEventListener('playing',function(){v.classList.add('on');if(v.muted&&b.parentNode)b.hidden=false;});
+    v.addEventListener('playing',function(){v.classList.add('on');document.documentElement.classList.add('vid');if(v.muted&&b.parentNode)b.hidden=false;});
     var p=v.play();if(p&&p.catch)p.catch(function(){});
-    if('IntersectionObserver' in window){
-      new IntersectionObserver(function(e){
-        if(e[0].isIntersecting){var q=v.play();if(q&&q.catch)q.catch(function(){});}else{v.pause();}
-      }).observe(v);
-    }
   }catch(e){}
 })();
 </script>
