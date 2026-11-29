@@ -101,7 +101,10 @@
   header:has(.header-video.on)::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;background:linear-gradient(180deg,#1c121850 0%,#1c121833 45%,#1c121866 100%)}
   header:has(.header-video.on) .hero p{color:#f1e8ea;text-shadow:0 1px 3px #000d,0 2px 14px #000b}
   header:has(.header-video.on) .logo{filter:drop-shadow(0 2px 8px #000a)}
-  .snd{position:absolute;right:.7rem;bottom:.7rem;z-index:2;width:2.75rem;height:2.75rem;border-radius:50%;border:1px solid #f3c87299;background:#1c1218b3;color:#f3c872;font-size:1.2rem;line-height:1;cursor:pointer;padding:0}
+  .snd{position:absolute;right:.8rem;top:5.2rem;z-index:2;min-height:3.1rem;padding:.6rem 1.15rem;border-radius:999px;border:2px solid #ffe9a8;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;font:800 1.05rem/1 inherit;font-family:inherit;letter-spacing:.04em;text-transform:uppercase;cursor:pointer;box-shadow:0 4px 18px #000b,0 0 0 0 #ff4d5eaa;animation:snd-pulse 1.8s ease-out infinite}
+  @media(min-width:48rem){.snd{top:1rem;right:1rem}}
+  @keyframes snd-pulse{to{box-shadow:0 4px 18px #000b,0 0 0 14px #ff4d5e00}}
+  @media(prefers-reduced-motion:reduce){.snd{animation:none}}
   .snd[hidden]{display:none}
   @media(prefers-reduced-motion:reduce){.header-video,.snd{display:none}}
   .bat{transform-origin:center;animation:bat-bob 5s ease-in-out infinite alternate}
@@ -261,8 +264,8 @@
 
 <a class="skip" href="#main">Skip to playbook</a>
 <header>
-  <video class="header-video" id="heroVideo" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-mp4="assets/trailer.mp4"></video>
-  <button type="button" class="snd" id="heroSnd" aria-label="Mute trailer sound" aria-pressed="false" hidden>&#128266;</button>
+  <video class="header-video" id="heroVideo" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-mp4="assets/trailer.mp4"></video>
+  <button type="button" class="snd" id="heroSnd" hidden>&#128266; Unmute</button>
   <svg class="header-art" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <title>Decorative moon and bats</title>
     <defs>
@@ -814,17 +817,10 @@ We are stronger when we work together.</textarea>
     var src=v.dataset.mp4;
     if(!src)return;
     v.src=src;
-    var b=document.getElementById('heroSnd'),wantSound=true;
-    function setIcon(){var m=v.muted;b.innerHTML=m?'&#128263;':'&#128266;';b.setAttribute('aria-label',m?'Turn trailer sound on':'Mute trailer sound');b.setAttribute('aria-pressed',m?'true':'false');}
-    // Browsers only allow sound after a touch or click, so the first one anywhere on the page turns it on.
-    function first(ev){
-      if(ev&&ev.target&&b.contains(ev.target))return;
-      document.removeEventListener('pointerdown',first,true);document.removeEventListener('keydown',first,true);
-      if(wantSound){v.muted=false;v.volume=1;var q=v.play();if(q&&q.catch)q.catch(function(){v.muted=true;var r=v.play();if(r&&r.catch)r.catch(function(){});setIcon();});setIcon();}
-    }
-    document.addEventListener('pointerdown',first,true);document.addEventListener('keydown',first,true);
-    b.addEventListener('click',function(e){e.stopPropagation();wantSound=false;v.muted=!v.muted;if(!v.muted){v.volume=1;var q=v.play();if(q&&q.catch)q.catch(function(){});}setIcon();});
-    v.addEventListener('playing',function(){v.classList.add('on');b.hidden=false;setIcon();});
+    var b=document.getElementById('heroSnd');
+    // Browsers only allow sound after a tap, so the Unmute button is that tap. Once used, it is removed for good.
+    b.addEventListener('click',function(){v.muted=false;v.volume=1;var q=v.play();if(q&&q.catch)q.catch(function(){});b.hidden=true;b.parentNode&&b.parentNode.removeChild(b);});
+    v.addEventListener('playing',function(){v.classList.add('on');if(v.muted&&b.parentNode)b.hidden=false;});
     var p=v.play();if(p&&p.catch)p.catch(function(){});
     if('IntersectionObserver' in window){
       new IntersectionObserver(function(e){
