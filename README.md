@@ -1,8 +1,10 @@
+![VHDU VampireHunters. Alliance playbook for Last Z: Survival Shooter, State 788.](assets/banner.jpg)
+
 # VHDU VampireHunters Alliance Playbook
 
 Static, phone-first reference for the VHDU VampireHunters alliance in Last Z: Survival Shooter, State 788.
 
-https://thebardchat.github.io/vhdu-playbook/
+**Live site:** https://thebardchat.github.io/vhdu-playbook/
 
 
 ## Preview
