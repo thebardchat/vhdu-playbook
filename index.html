@@ -155,7 +155,7 @@
   @media print{
     @page{margin:15mm}
     body{background:white;color:black;font:11pt/1.3 system-ui,sans-serif}
-    body>header,body>nav,body>footer,.skip,.attack-fab,main>section:not(#attack),.reset,.print-button{display:none!important}
+    body>header,body>nav,body>footer,.skip,.attack-fab,.sbar,.sres,main>section:not(#attack),.reset,.print-button{display:none!important}
     main,#attack{padding:0;margin:0;border:0;background:white;max-width:none}
     #attack h2,#attack h3,#attack .note{color:black}
     .check label{background:white!important;color:black;border:0;min-height:0;padding:.2rem 0}
@@ -244,6 +244,24 @@
   html.vid footer{background:#100b0ed0}
   @supports((backdrop-filter:blur(2px)) or (-webkit-backdrop-filter:blur(2px))){html.vid section{-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}}
   @media(max-width:47.99rem){html.vid .logo{padding-right:8.4rem}}
+  /* Locked search bar */
+  .sbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:#100b0ef2;border-top:1px solid var(--line);display:flex;justify-content:center}
+  .sbar form{display:flex;gap:.45rem;width:100%;max-width:40rem;margin:0}
+  .sbar input{flex:1;min-width:0;min-height:2.9rem;padding:.55rem .9rem;border-radius:999px;border:2px solid #895661;background:#1b1217;color:var(--text);font:inherit;font-size:1rem}
+  .sbar input:focus{outline:none;border-color:var(--gold)}
+  .sbar button{min-height:2.9rem;padding:0 1.05rem;border-radius:999px;border:0;background:#ff8f9c;color:#1a0c10;font:800 .95rem/1 inherit;font-family:inherit;cursor:pointer}
+  .sres{position:fixed;left:.7rem;right:.7rem;bottom:calc(4.1rem + env(safe-area-inset-bottom));z-index:41;max-width:40rem;margin:0 auto;max-height:58vh;overflow:auto;background:#150e13fa;border:1px solid #895661;border-radius:.8rem;box-shadow:0 10px 34px #000c;padding:.5rem}
+  .sres[hidden]{display:none}
+  .sres a.hit{display:block;padding:.65rem .7rem;border-radius:.55rem;color:var(--text);text-decoration:none;border:1px solid transparent}
+  .sres a.hit:hover,.sres a.hit:focus{background:#2a1a22;border-color:var(--line)}
+  .sres .t{display:block;font-weight:750;color:var(--gold)}
+  .sres .x{display:block;margin-top:.2rem;font-size:.9rem;color:var(--muted)}
+  .sres .none{margin:.4rem .6rem;color:var(--muted)}
+  .sres .ask{margin:.4rem .2rem .1rem;padding:.7rem;border-top:1px solid var(--line);text-align:center}
+  .sres .ask p{margin:0 0 .5rem;font-size:.92rem}
+  .sres .ask a{display:inline-block;padding:.65rem 1.1rem;border-radius:999px;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;font-weight:800;text-decoration:none}
+  .attack-fab{bottom:5rem!important}
+  footer{padding-bottom:5.5rem}
 </style>
 </head>
 <body>
@@ -351,6 +369,8 @@
   Attack Day
 </a>
 
+<div class="sres" id="sres" hidden aria-live="polite"></div>
+<div class="sbar" id="sbar" role="search"><form id="sform" autocomplete="off"><input id="sq" type="search" placeholder="Search the playbook…" aria-label="Search the playbook" enterkeyhint="search" maxlength="60"><button type="submit">Search</button></form></div>
 <main id="main" tabindex="-1">
 
 <section id="rule">
@@ -835,6 +855,61 @@ We are stronger when we work together.</textarea>
     var p=v.play();if(p&&p.catch)p.catch(function(){});
   }catch(e){}
 })();
+
+  // Locked search bar: searches the page's own sections. No tracking, nothing is sent anywhere.
+  (function(){
+    var form=document.getElementById('sform'),q=document.getElementById('sq'),box=document.getElementById('sres');
+    if(!form||!q||!box)return;
+    var idx=null;
+    function build(){
+      idx=[].map.call(document.querySelectorAll('main>section[id]'),function(sec){
+        var h=sec.querySelector('h2'),clone=sec.cloneNode(true);
+        [].forEach.call(clone.querySelectorAll('textarea,script,style,svg,button'),function(n){n.remove();});
+        [].forEach.call(clone.querySelectorAll('p,h2,h3,li,div,td,th,label,figure'),function(n){n.appendChild(document.createTextNode(' '));});
+        return{id:sec.id,title:h?h.textContent.trim():sec.id,text:clone.textContent.replace(/\s+/g,' ').trim()};
+      });
+    }
+    function askLink(){
+      var f=document.getElementById('formBtn'),href=f&&!f.hidden&&f.href?f.href:'';
+      var d=document.createElement('div');d.className='ask';
+      var p=document.createElement('p');p.textContent='Still have a question? Tell us. Your questions help us build this playbook as we grow together.';d.appendChild(p);
+      if(href){var a=document.createElement('a');a.href=href;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Ask a question or send feedback';d.appendChild(a);}
+      return d;
+    }
+    function snippet(t,w){
+      var i=t.toLowerCase().indexOf(w);if(i<0)return t.slice(0,90);
+      var a=Math.max(0,i-35),b=Math.min(t.length,i+75);
+      return (a>0?'…':'')+t.slice(a,b)+(b<t.length?'…':'');
+    }
+    function run(){
+      var raw=q.value.trim().toLowerCase();
+      box.textContent='';
+      if(raw.length<2){box.hidden=true;return;}
+      if(!idx)build();
+      var words=raw.split(/\s+/).filter(Boolean),hits=[];
+      idx.forEach(function(s){
+        var tl=s.title.toLowerCase(),xl=s.text.toLowerCase(),score=0,all=true;
+        words.forEach(function(w){var inT=tl.indexOf(w)>-1,inX=xl.indexOf(w)>-1;if(!inT&&!inX)all=false;score+=(inT?5:0)+(inX?1:0);});
+        if(all)hits.push({s:s,score:score});
+      });
+      hits.sort(function(a,b){return b.score-a.score;});
+      hits.slice(0,6).forEach(function(h){
+        var a=document.createElement('a');a.className='hit';a.href='#'+h.s.id;
+        var t=document.createElement('span');t.className='t';t.textContent=h.s.title;
+        var x=document.createElement('span');x.className='x';x.textContent=snippet(h.s.text,words[0]);
+        a.appendChild(t);a.appendChild(x);
+        a.addEventListener('click',function(){box.hidden=true;q.blur();});
+        box.appendChild(a);
+      });
+      if(!hits.length){var n=document.createElement('p');n.className='none';n.textContent='No match for “'+q.value.trim()+'”.';box.appendChild(n);}
+      box.appendChild(askLink());
+      box.hidden=false;
+    }
+    q.addEventListener('input',run);
+    form.addEventListener('submit',function(e){e.preventDefault();run();});
+    q.addEventListener('keydown',function(e){if(e.key==='Escape'){box.hidden=true;}});
+    document.addEventListener('pointerdown',function(e){if(!box.hidden&&!box.contains(e.target)&&!form.contains(e.target))box.hidden=true;});
+  })();
 </script>
 </body>
 </html>
