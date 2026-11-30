@@ -897,10 +897,23 @@ We are stronger when we work together.</textarea>
       box.textContent='';
       if(raw.length<2){box.hidden=true;return;}
       if(!idx)build();
-      var words=raw.split(/\s+/).filter(Boolean),hits=[];
+      var words=raw.replace(/[^a-z0-9\s'-]/g,' ').split(/\s+/).filter(Boolean),hits=[];
+      // Shortcuts: skip filler words, and let common short names find the right section.
+      var skip=' a an the how do does did i to my is are what whats when where why who can we of in for on and you it should get me us our be this that with or if someone anyone people player players '.split(' ');
+      var alias={tp:['teleport'],tele:['teleport'],portal:['teleport'],relocate:['teleport'],vw:['volcano'],svs:['svs'],avs:['duel'],hq:['hq'],base:['hq'],bubble:['shield'],tank:['tanks'],mud:['mud'],grass:['grass'],join:['join','recruit'],recruit:['recruit'],help:['rule','new player'],start:['new player'],begin:['new player'],newbie:['new player'],rules:['rule'],mail:['mail'],times:['time'],reset:['reset'],points:['points','point']};
+      var terms=words.filter(function(w){return skip.indexOf(w)<0;});
+      if(!terms.length)terms=words;
+      var groups=terms.map(function(w){
+        var alts=[w];
+        if(alias[w])alts=alts.concat(alias[w]);
+        var stem=w.replace(/(ing|ed|es|s)$/,'');
+        if(stem.length>=3&&stem!==w)alts.push(stem);
+        return alts;
+      });
+      words=groups.map(function(g){return g[0];});
       idx.forEach(function(s){
         var tl=s.title.toLowerCase(),xl=s.text.toLowerCase(),score=0,all=true;
-        words.forEach(function(w){var inT=tl.indexOf(w)>-1,inX=xl.indexOf(w)>-1;if(!inT&&!inX)all=false;score+=(inT?5:0)+(inX?1:0);});
+        groups.forEach(function(g){var inT=false,inX=false;g.forEach(function(w){if(tl.indexOf(w)>-1)inT=true;if(xl.indexOf(w)>-1)inX=true;});if(!inT&&!inX)all=false;score+=(inT?5:0)+(inX?1:0);});
         if(all)hits.push({s:s,score:score});
       });
       hits.sort(function(a,b){return b.score-a.score;});
