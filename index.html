@@ -260,6 +260,15 @@
     .box:hover,.guide-grid article:hover{transform:translateY(-2px);border-color:var(--accent)}
     .sbar form{max-width:46rem}
   }
+  /* Zombie Siege clip */
+  .clip{position:relative;margin:.9rem auto;max-width:34rem;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:#000}
+  .clip img,.clip video{display:block;width:100%;height:auto}
+  .clip .play{position:absolute;inset:0;width:100%;border:0;padding:0;background:transparent;cursor:pointer;color:#fff}
+  .clip .play img{position:absolute;inset:0;height:100%;object-fit:cover}
+  .clip .go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5rem;min-height:3.2rem;padding:.6rem 1.3rem;border-radius:999px;border:2px solid #ffe9a8;background:linear-gradient(180deg,#ff4d5e,#c4162a);font:800 1.05rem/1 inherit;font-family:inherit;box-shadow:0 6px 24px #000c;white-space:nowrap}
+  .clip .play:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+  .clip figcaption{padding:.6rem .8rem;font-size:.9rem;background:#150e13;color:var(--muted)}
+  .saga{margin:.9rem 0 0;padding:.75rem .9rem;border-left:4px solid var(--gold);background:#2a1820;border-radius:.35rem;font-weight:800;color:var(--gold);font-size:1.08rem}
   /* Locked search bar */
   .sbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:#100b0ef2;border-top:1px solid var(--line);display:flex;justify-content:center}
   .sbar form{display:flex;gap:.45rem;width:100%;max-width:40rem;margin:0}
@@ -369,6 +378,7 @@
   <a href="#peace">Peace Day</a>
   <a href="#saturday">Saturday</a>
   <a href="#volcano">Volcano War</a>
+  <a href="#zombie-siege">Zombie Siege</a>
   <a href="#grass-feeders">Grass Feeders</a>
   <a href="#mud-team">MUD Team</a>
   <a href="#stash">Stash</a>
@@ -625,6 +635,41 @@ If a friendly base is under attack, share the location and ETA in alliance chat.
     </tbody>
   </table></div>
   <p class="note"><span class="test">VERIFY IN GAME</span> Exact times, thresholds, and map restrictions are not confirmed for State 788.</p>
+</section>
+
+<section id="zombie-siege">
+  <div class="section-head"><svg class="h-icon" aria-hidden="true"><use href="#i-volcano"/></svg><div><p class="eyebrow">Hold the wall together</p><h2>Zombie Siege</h2></div></div>
+  <p><span class="test">VERIFY</span> Waves of zombies hit your HQ. These tips are from hunters and guides. Check your game screen and ask your caller before you try them.</p>
+  <figure class="clip" id="siegeClip">
+    <button type="button" class="play" id="siegePlay" aria-label="Play the Zombie Siege clip with sound">
+      <img src="assets/zombie-siege.jpg" width="1000" height="913" loading="lazy" alt="A hunter with goggles stands guard as a huge burning zombie smashes through a barricade.">
+      <span class="go">&#9654; Watch the clip (sound on)</span>
+    </button>
+    <figcaption>Tap to watch with sound. Follow the saga.</figcaption>
+  </figure>
+  <p class="saga">We Live, Learn and Adapt Together!</p>
+  <div class="guide-grid">
+    <article>
+      <h3>1. Protect yourself first</h3>
+      <p>Keep your troops at home until your own HQ is safe. Once your HQ is knocked out (after two defeats), send all your free formations to help teammates who are still fighting.</p>
+    </article>
+    <article>
+      <h3>2. Time your reinforcements</h3>
+      <p>Do not reinforce too early in the first 10 to 15 waves. Strong troops can take points away from lower-level players.</p>
+    </article>
+    <article>
+      <h3>3. Help the ones who need it</h3>
+      <p>Focus on nearby offline players and weaker allies who are still in the fight.</p>
+    </article>
+    <article>
+      <h3>4. Heal between waves</h3>
+      <p>Heal your wounded reinforcements between rounds so they stay strong.</p>
+    </article>
+    <article>
+      <h3>5. Kick unwanted help</h3>
+      <p>If someone’s reinforcements are unwanted, or they are stealing points on your HQ, you can kick them out.</p>
+    </article>
+  </div>
 </section>
 
 <section id="grass-feeders">
@@ -889,6 +934,23 @@ We are stronger when we work together.</textarea>
     var p=v.play();if(p&&p.catch)p.catch(function(){});
   }catch(e){}
 })();
+
+  // Zombie Siege clip: tap to play with sound. The background trailer pauses while it plays.
+  (function(){
+    var btn=document.getElementById('siegePlay'),fig=document.getElementById('siegeClip');
+    if(!btn||!fig)return;
+    btn.addEventListener('click',function(){
+      var bg=document.getElementById('heroVideo');
+      var v=document.createElement('video');
+      v.src='assets/zombie-siege.mp4';v.controls=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');
+      v.poster='assets/zombie-siege.jpg';v.preload='auto';
+      v.addEventListener('play',function(){if(bg&&!bg.paused)bg.pause();});
+      v.addEventListener('pause',function(){if(bg&&bg.paused&&!v.seeking){var q=bg.play();if(q&&q.catch)q.catch(function(){});}});
+      v.addEventListener('ended',function(){if(bg){var q=bg.play();if(q&&q.catch)q.catch(function(){});}});
+      fig.replaceChild(v,btn);
+      var q=v.play();if(q&&q.catch)q.catch(function(){});
+    });
+  })();
 
   // Locked search bar: searches the page's own sections. No tracking, nothing is sent anywhere.
   (function(){
