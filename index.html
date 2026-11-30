@@ -715,7 +715,7 @@ If a friendly base is under attack, share the location and ETA in alliance chat.
     <li><strong>Monday and Friday:</strong> tap <strong>Claim All</strong> and collect everything.</li>
     <li><strong>Choppers:</strong> if a chopper shows up on your Radar, do it.</li>
   </ul>
-  <p class="note"><span class="test">VERIFY</span> A leader still needs to confirm this tip in game. Ask a leader if you are unsure what to do on another day.</p>
+  <p class="note">Not sure what to do on another day? Ask a leader.</p>
 </section>
 
 <section id="svs-mail">
@@ -827,6 +827,7 @@ We are stronger when we work together.</textarea>
 
 <footer>
   <p>&lt;VHDU&gt; VampireHunters • State 788 • This is a fan-made alliance guide, not an official game site.</p>
+  <p>More guides: <a href="pages/handbook.html">Hunter’s Handbook</a> • <a href="https://michaelwild.com/lastz/" target="_blank" rel="noopener noreferrer">MichaelWild’s fan-made field guide</a></p>
   <p>Last updated: <span id="updated">Nov 29, 2026</span></p>
 </footer>
 
@@ -985,7 +986,7 @@ We are stronger when we work together.</textarea>
       var words=raw.replace(/[^a-z0-9\s'-]/g,' ').split(/\s+/).filter(Boolean),hits=[];
       // Shortcuts: skip filler words, and let common short names find the right section.
       var skip=' a an the how do does did i to my is are what whats when where why who can we of in for on and you it should get me us our be this that with or if someone anyone people player players '.split(' ');
-      var alias={tp:['teleport'],tele:['teleport'],portal:['teleport'],relocate:['teleport'],vw:['volcano'],svs:['svs'],avs:['duel'],hq:['hq'],base:['hq'],bubble:['shield'],tank:['tanks'],mud:['mud'],grass:['grass'],join:['join','recruit'],recruit:['recruit'],help:['rule','new player'],start:['new player'],begin:['new player'],newbie:['new player'],rules:['rule'],mail:['mail'],times:['time'],reset:['reset'],points:['points','point']};
+      var alias={tp:['teleport'],tele:['teleport'],portal:['teleport'],relocate:['teleport'],vw:['volcano'],svs:['svs'],avs:['duel'],hq:['hq'],base:['hq'],bubble:['shield'],tank:['tanks'],mud:['mud'],grass:['grass'],join:['join','recruit'],recruit:['recruit'],help:['rule','new player'],start:['new player'],begin:['new player'],newbie:['new player'],rules:['rule'],mail:['mail'],zs:['zombie siege'],eb:['enemy buster'],buster:['enemy buster'],claim:['claim all'],chopper:['chopper'],radar:['radar','stash'],clip:['clip','zombie siege'],video:['clip','zombie siege','trailer'],watch:['clip','zombie siege'],saga:['saga'],handbook:['handbook'],guide:['guide','handbook'],guides:['guide','handbook'],kick:['kick'],siege:['zombie siege'],times:['time'],reset:['reset'],points:['points','point']};
       var terms=words.filter(function(w){return skip.indexOf(w)<0;});
       if(!terms.length)terms=words;
       var groups=terms.map(function(w){
