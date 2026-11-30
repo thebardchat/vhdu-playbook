@@ -1,0 +1,5 @@
+# Raw media and drafts stay local. Only assets/ goes on the site.
+/vhdu-grok-made-*
+/*.mp4
+/*.zip
+/HANDBOOK.md
