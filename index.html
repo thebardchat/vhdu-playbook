@@ -283,6 +283,8 @@
   .gal-bar button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
   .gal-count{color:var(--muted);font-size:.95rem;text-align:center;flex:1}
   .gal-count strong{color:var(--gold)}
+  .gal.tall{max-width:26rem}
+  .gal.tall .gal-track img{background:#150e13}
   /* Locked search bar */
   .sbar{position:fixed;left:0;right:0;bottom:0;z-index:40;padding:.55rem .7rem calc(.55rem + env(safe-area-inset-bottom));background:#100b0ef2;border-top:1px solid var(--line);display:flex;justify-content:center}
   .sbar form{display:flex;gap:.45rem;width:100%;max-width:40rem;margin:0}
@@ -393,6 +395,7 @@
   <a href="#saturday">Saturday</a>
   <a href="#volcano">Volcano War</a>
   <a href="#zombie-siege">Zombie Siege</a>
+  <a href="#cheetah">Cheetah Plugins</a>
   <a href="#grass-feeders">Grass Feeders</a>
   <a href="#mud-team">MUD Team</a>
   <a href="#stash">Stash</a>
@@ -541,8 +544,8 @@ If a friendly base is under attack, share the location and ETA in alliance chat.
     <div class="box"><svg class="c-icon" aria-hidden="true"><use href="#i-sword"/></svg><h3>Fight</h3><p>Rally together. One caller. Hit weak spots. Protect our own.</p></div>
   </div>
 
-  <div class="gal" id="gal">
-    <div class="gal-track" id="galTrack" tabindex="0" aria-label="Squad photos. Swipe sideways.">
+  <div class="gal" data-n="8">
+    <div class="gal-track" tabindex="0" aria-label="Squad photos. Swipe sideways.">
       <figure><img src="assets/gallery-01.jpg" width="1400" height="788" loading="lazy" alt="The Vampire Hunters squad together, photo 1 of 8."></figure>
       <figure><img src="assets/gallery-02.jpg" width="1400" height="788" loading="lazy" alt="The Vampire Hunters squad together, photo 2 of 8."></figure>
       <figure><img src="assets/gallery-03.jpg" width="1400" height="788" loading="lazy" alt="The Vampire Hunters squad together, photo 3 of 8."></figure>
@@ -553,9 +556,9 @@ If a friendly base is under attack, share the location and ETA in alliance chat.
       <figure><img src="assets/gallery-08.jpg" width="1400" height="788" loading="lazy" alt="The Vampire Hunters squad together, photo 8 of 8."></figure>
     </div>
     <div class="gal-bar">
-      <button type="button" id="galPrev" aria-label="Previous photo">&#8249;</button>
-      <div class="gal-count" aria-live="polite">Swipe &#8594; <strong id="galNum">1</strong> / 8</div>
-      <button type="button" id="galNext" aria-label="Next photo">&#8250;</button>
+      <button type="button" class="gprev" aria-label="Previous photo">&#8249;</button>
+      <div class="gal-count" aria-live="polite">Swipe &#8594; <strong class="gnum">1</strong> / 8</div>
+      <button type="button" class="gnext" aria-label="Next photo">&#8250;</button>
     </div>
   </div>
 </section>
@@ -701,6 +704,34 @@ If a friendly base is under attack, share the location and ETA in alliance chat.
       <h3>5. Kick unwanted help</h3>
       <p>If someone’s reinforcements are unwanted, or they are stealing points on your HQ, you can kick them out.</p>
     </article>
+  </div>
+</section>
+
+<section id="cheetah">
+  <div class="section-head"><svg class="h-icon" aria-hidden="true"><use href="#i-sword"/></svg><div><p class="eyebrow">Picture guide</p><h2>Cheetah Plugin Star-Up</h2></div></div>
+  <p><span class="test">VERIFY</span> Made from a hunter's own screenshots. Some card notes say <em>my read</em> or <em>from my notes</em>. Those are not confirmed in game. Test with one cheap plugin first.</p>
+  <p class="saga">Burn green first. Keep purples unless you are sure.</p>
+  <div class="gal tall" data-n="13">
+    <div class="gal-track" tabindex="0" aria-label="Cheetah plugin guide cards. Swipe sideways.">
+      <figure><img src="assets/cheetah-01.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 1 of 13: Picture guide: start here."></figure>
+      <figure><img src="assets/cheetah-02.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 2 of 13: Step 1: open the Tactical Plugin tab."></figure>
+      <figure><img src="assets/cheetah-03.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 3 of 13: Step 2: the formation screen."></figure>
+      <figure><img src="assets/cheetah-04.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 4 of 13: The four formation tabs and slots."></figure>
+      <figure><img src="assets/cheetah-05.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 5 of 13: Green arrows and red dots."></figure>
+      <figure><img src="assets/cheetah-06.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 6 of 13: Step 3: tap a plugin to see its stats."></figure>
+      <figure><img src="assets/cheetah-07.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 7 of 13: Step 4: the Star-Up screen."></figure>
+      <figure><img src="assets/cheetah-08.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 8 of 13: Star-Up screen, part 2."></figure>
+      <figure><img src="assets/cheetah-09.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 9 of 13: Star-Up screen, part 3."></figure>
+      <figure><img src="assets/cheetah-10.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 10 of 13: Step 5: what each fodder plugin is worth."></figure>
+      <figure><img src="assets/cheetah-11.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 11 of 13: Step 6: the high-rarity warning."></figure>
+      <figure><img src="assets/cheetah-12.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 12 of 13: What to do at the warning."></figure>
+      <figure><img src="assets/cheetah-13.jpg" width="800" height="1200" loading="lazy" alt="Cheetah plugin star-up guide card 13 of 13: Safe routine."></figure>
+    </div>
+    <div class="gal-bar">
+      <button type="button" class="gprev" aria-label="Previous card">&#8249;</button>
+      <div class="gal-count" aria-live="polite">Swipe &#8594; <strong class="gnum">1</strong> / 13</div>
+      <button type="button" class="gnext" aria-label="Next card">&#8250;</button>
+    </div>
   </div>
 </section>
 
@@ -861,18 +892,20 @@ We are stronger when we work together.</textarea>
 <footer>
   <p>&lt;VHDU&gt; VampireHunters • State 788 • This is a fan-made alliance guide, not an official game site.</p>
   <p>More guides: <a href="pages/handbook.html">Hunter’s Handbook</a> • <a href="https://michaelwild.com/lastz/" target="_blank" rel="noopener noreferrer">MichaelWild’s fan-made field guide</a></p>
-  <p>Last updated: <span id="updated">Nov 30, 2026</span></p>
+  <p>Last updated: <span id="updated">Dec 1, 2026</span></p>
 </footer>
 
 <script>
 (function(){
-  var t=document.getElementById('galTrack'),n=document.getElementById('galNum');
-  if(!t)return;
-  function w(){return t.clientWidth+9.6}
-  function go(d){t.scrollBy({left:d*w(),behavior:'smooth'})}
-  document.getElementById('galPrev').onclick=function(){go(-1)};
-  document.getElementById('galNext').onclick=function(){go(1)};
-  t.addEventListener('scroll',function(){n.textContent=Math.min(8,Math.round(t.scrollLeft/w())+1)},{passive:true});
+  var gs=document.querySelectorAll('.gal');
+  for(var k=0;k<gs.length;k++)(function(g){
+    var t=g.querySelector('.gal-track'),n=g.querySelector('.gnum'),c=+g.getAttribute('data-n')||1;
+    function w(){return t.clientWidth+9.6}
+    function go(d){t.scrollBy({left:d*w(),behavior:'smooth'})}
+    g.querySelector('.gprev').onclick=function(){go(-1)};
+    g.querySelector('.gnext').onclick=function(){go(1)};
+    t.addEventListener('scroll',function(){n.textContent=Math.min(c,Math.round(t.scrollLeft/w())+1)},{passive:true});
+  })(gs[k]);
 })();
 </script>
 <script>
@@ -1030,7 +1063,7 @@ We are stronger when we work together.</textarea>
       var words=raw.replace(/[^a-z0-9\s'-]/g,' ').split(/\s+/).filter(Boolean),hits=[];
       // Shortcuts: skip filler words, and let common short names find the right section.
       var skip=' a an the how do does did i to my is are what whats when where why who can we of in for on and you it should get me us our be this that with or if someone anyone people player players '.split(' ');
-      var alias={tp:['teleport'],tele:['teleport'],portal:['teleport'],relocate:['teleport'],vw:['volcano'],svs:['svs'],avs:['duel'],hq:['hq'],base:['hq'],bubble:['shield'],tank:['tanks'],mud:['mud'],grass:['grass'],join:['join','recruit'],recruit:['recruit'],help:['rule','new player'],start:['new player'],begin:['new player'],newbie:['new player'],rules:['rule'],mail:['mail'],zs:['zombie siege'],eb:['enemy buster'],buster:['enemy buster'],claim:['claim all'],chopper:['chopper'],radar:['radar','stash'],clip:['clip','zombie siege'],video:['clip','zombie siege','trailer'],watch:['clip','zombie siege'],saga:['saga'],handbook:['handbook'],guide:['guide','handbook'],guides:['guide','handbook'],kick:['kick'],siege:['zombie siege'],times:['time'],reset:['reset'],points:['points','point']};
+      var alias={tp:['teleport'],tele:['teleport'],portal:['teleport'],relocate:['teleport'],vw:['volcano'],svs:['svs'],avs:['duel'],hq:['hq'],base:['hq'],bubble:['shield'],tank:['tanks'],mud:['mud'],grass:['grass'],join:['join','recruit'],recruit:['recruit'],help:['rule','new player'],start:['new player'],begin:['new player'],newbie:['new player'],rules:['rule'],mail:['mail'],zs:['zombie siege'],eb:['enemy buster'],buster:['enemy buster'],claim:['claim all'],chopper:['chopper'],radar:['radar','stash'],clip:['clip','zombie siege'],video:['clip','zombie siege','trailer'],watch:['clip','zombie siege'],saga:['saga'],handbook:['handbook'],guide:['guide','handbook'],guides:['guide','handbook'],kick:['kick'],siege:['zombie siege'],times:['time'],reset:['reset'],points:['points','point'],cheetah:['cheetah'],plugin:['cheetah','plugin'],plugins:['cheetah','plugin'],star:['cheetah','star-up'],fodder:['cheetah','fodder'],armored:['cheetah'],vehicle:['cheetah']};
       var terms=words.filter(function(w){return skip.indexOf(w)<0;});
       if(!terms.length)terms=words;
       var groups=terms.map(function(w){
