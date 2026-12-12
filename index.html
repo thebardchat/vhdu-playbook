@@ -151,6 +151,8 @@
   .glossary div{padding:.65rem .8rem;border:1px solid var(--line);border-radius:.55rem;background:var(--panel)}
   dt{color:var(--gold);font-weight:700}dd{margin:0;color:var(--muted)}
   .fast-link{color:var(--gold);border-color:#976b53}
+  nav a.breaking-tab{color:#fff8f4;background:linear-gradient(180deg,#ff4d5e,#b31224);border-color:#ffd397;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px #ffe9a866}
+  nav a.breaking-tab:hover{background:linear-gradient(180deg,#ff6a78,#9a0f1f);border-color:#ffe9a8;color:#fff}
   @media(max-width:46rem){.week{columns:1}}
   @media print{
     @page{margin:15mm}
@@ -174,7 +176,7 @@
   .brief-steps p{font-size:.95rem;margin:.12rem 0 0;color:var(--muted)}
   .field-label{display:block;font-weight:700;margin:.5rem 0 .2rem}
   textarea{display:block;width:100%;min-height:11rem;resize:vertical;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:.75rem;border-radius:.55rem;font:inherit}
-  #mailCopyStatus,#svsCopyStatus{margin-left:.45rem}
+  #mailCopyStatus,#svsCopyStatus,#newsCopyStatus{margin-left:.45rem}
   #svsMail{min-height:19rem}
  
   .farm-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}
@@ -268,6 +270,24 @@
   .clip .go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5rem;min-height:3.2rem;padding:.6rem 1.3rem;border-radius:999px;border:2px solid #ffe9a8;background:linear-gradient(180deg,#ff4d5e,#c4162a);font:800 1.05rem/1 inherit;font-family:inherit;box-shadow:0 6px 24px #000c;white-space:nowrap}
   .clip .play:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
   .clip figcaption{padding:.6rem .8rem;font-size:.9rem;background:#150e13;color:var(--muted)}
+  /* Breaking News player */
+  #breaking-news{scroll-margin-top:.85rem;border-color:#c4162a;background:linear-gradient(165deg,#3a1522 0%,var(--card) 48%)}
+  #breaking-news:target{border-color:#ffd397}
+  @media(min-width:64rem){#breaking-news{scroll-margin-top:4.25rem}}
+  #breaking-news h2{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;color:var(--text)}
+  .breaking-badge{display:inline-flex;align-items:center;min-height:1.7em;padding:.14rem .62rem;border-radius:99px;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;border:1px solid #ffe9a8;font-size:.62em;font-weight:800;letter-spacing:.08em;line-height:1.2;text-shadow:none;box-shadow:inset 0 0 0 1px #ffd39755}
+  .news-sep{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  #breaking-news .news-name{color:var(--gold)}
+  .news-player{margin:.35rem 0 .7rem;border:1px solid #ffd397;border-radius:.8rem;overflow:hidden;background:#000;box-shadow:0 10px 28px #0008}
+  .news-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;object-fit:contain}
+  .news-credit{margin:0 0 .85rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:.6rem;background:#120c10;color:var(--text);font-size:1.02rem;line-height:1.5;text-shadow:none}
+  .news-credit strong{color:var(--gold);white-space:nowrap}
+  .news-share{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .75rem;margin:0}
+  .news-share .btn{margin:0}
+  .news-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  #newsCopyStatus.note{font-weight:800;color:var(--gold);text-shadow:none}
+  html.vid #breaking-news{background:#2a1218d0}
+  html.vid .news-credit,html.vid .breaking-badge,html.vid .news-player{text-shadow:none}
   .saga{margin:.9rem 0 0;padding:.75rem .9rem;border-left:4px solid var(--gold);background:#2a1820;border-radius:.35rem;font-weight:800;color:var(--gold);font-size:1.08rem}
   .family{margin:1rem auto;max-width:46rem;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:#150e13}
   .family img{display:block;width:100%;height:auto}
@@ -303,6 +323,8 @@
   .sres .ask a{display:inline-block;padding:.65rem 1.1rem;border-radius:999px;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;font-weight:800;text-decoration:none}
   .attack-fab{bottom:5rem!important}
   footer{padding-bottom:5.5rem}
+  /* Keep the last nav tabs out from under the Unmute button while it is on screen. */
+  header:has(#heroSnd:not([hidden])) ~ nav{padding-right:9.6rem}
 </style>
 </head>
 <body>
@@ -327,6 +349,7 @@
 <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 4h16v11H9l-4 4v-4H4z"/></symbol>
 <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.6 2.7-6 6-6s6 2.400 6 6"/><circle cx="17.500" cy="9" r="2.4"/><path d="M17 14.200c2.500.3 4 2.300 4 5.200"/></symbol>
 <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 7.500L12 3l9 4.500v9L12 21l-9-4.500z"/><path d="M3 7.500L12 12l9-4.500M12 12v9"/></symbol>
+<symbol id="i-news" viewBox="0 0 24 24"><path d="M13 3L5.5 13H11l-1 8L19 10h-5.5L13 3z"/></symbol>
 </svg>
 
 <video class="header-video" id="heroVideo" autoplay muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-mp4="assets/trailer.mp4"></video>
@@ -381,6 +404,7 @@
 </header>
 
 <nav aria-label="Playbook sections">
+  <a class="fast-link breaking-tab" href="#breaking-news">Breaking News</a>
   <a href="#rule">Rule</a>
   <a href="#farming-rules">Farming Rules</a>
   <a href="#new-player">Start</a>
@@ -416,6 +440,27 @@
 <div class="sres" id="sres" hidden aria-live="polite"></div>
 <div class="sbar" id="sbar" role="search"><form id="sform" autocomplete="off"><input id="sq" type="search" placeholder="Search the playbook…" aria-label="Search the playbook" enterkeyhint="search" maxlength="60"><button type="submit">Search</button></form></div>
 <main id="main" tabindex="-1">
+
+<section id="breaking-news">
+  <div class="section-head">
+    <svg class="h-icon" aria-hidden="true"><use href="#i-news"/></svg>
+    <div>
+      <p class="eyebrow">Alliance video</p>
+      <h2><span class="breaking-badge">BREAKING NEWS</span><span class="news-sep">: </span><span class="news-name">"Don't Go, Miranda"</span></h2>
+    </div>
+  </div>
+  <p class="note">Tap play. The sound is on.</p>
+  <div class="news-player">
+    <video id="breakingNewsVideo" controls playsinline preload="metadata" src="assets/breaking-news.mp4" width="1280" height="720" aria-label="Breaking News: Don't Go, Miranda">
+      Your browser cannot play this video.
+    </video>
+  </div>
+  <p class="news-credit"><strong>Music by Gemini</strong> • <strong>Video by MOVIE MAKER</strong> <span>(made with Vampire Hunters Down Under alliance pictures &amp; videos)</span></p>
+  <p class="news-share">
+    <button class="btn" id="copyNewsLink" type="button">Copy Direct Link</button>
+    <span class="news-live" id="newsCopyStatus" role="status" aria-live="polite"></span>
+  </p>
+</section>
 
 <section id="rule">
   <div class="section-head"><svg class="h-icon" aria-hidden="true"><use href="#i-rule"/></svg><h2>The Alliance Rule</h2></div>
@@ -892,7 +937,7 @@ We are stronger when we work together.</textarea>
 <footer>
   <p>&lt;VHDU&gt; VampireHunters • State 788 • This is a fan-made alliance guide, not an official game site.</p>
   <p>More guides: <a href="pages/handbook.html">Hunter’s Handbook</a> • <a href="https://michaelwild.com/lastz/" target="_blank" rel="noopener noreferrer">MichaelWild’s fan-made field guide</a></p>
-  <p>Last updated: <span id="updated">Dec 1, 2026</span></p>
+  <p>Last updated: <span id="updated">Dec 12, 2026</span></p>
 </footer>
 
 <script>
@@ -1013,20 +1058,92 @@ We are stronger when we work together.</textarea>
   }catch(e){}
 })();
 
+  // One soundtrack at a time. A playing clip pauses the background trailer and any other clip.
+  function contentVideos(){
+    var list=[];
+    var news=document.getElementById('breakingNewsVideo');
+    if(news)list.push(news);
+    var siege=document.querySelector('#siegeClip video');
+    if(siege)list.push(siege);
+    return list;
+  }
+  function pauseOthers(active){
+    var bg=document.getElementById('heroVideo');
+    if(bg&&bg!==active&&!bg.paused)bg.pause();
+    contentVideos().forEach(function(v){
+      if(v!==active&&!v.paused)v.pause();
+    });
+  }
+  function resumeTrailerIfIdle(active){
+    if(active&&active.seeking)return;
+    var busy=false;
+    contentVideos().forEach(function(v){
+      if(v!==active&&!v.paused&&!v.ended)busy=true;
+    });
+    if(busy)return;
+    var bg=document.getElementById('heroVideo');
+    if(bg&&bg.paused){var q=bg.play();if(q&&q.catch)q.catch(function(){});}
+  }
+  function watchContentVideo(v){
+    if(!v||v.getAttribute('data-vhdu-watch'))return;
+    v.setAttribute('data-vhdu-watch','1');
+    v.addEventListener('play',function(){pauseOthers(v);});
+    v.addEventListener('pause',function(){resumeTrailerIfIdle(v);});
+    v.addEventListener('ended',function(){resumeTrailerIfIdle(v);});
+  }
+
+  watchContentVideo(document.getElementById('breakingNewsVideo'));
+
   // Zombie Siege clip: tap to play with sound. The background trailer pauses while it plays.
   (function(){
     var btn=document.getElementById('siegePlay'),fig=document.getElementById('siegeClip');
     if(!btn||!fig)return;
     btn.addEventListener('click',function(){
-      var bg=document.getElementById('heroVideo');
       var v=document.createElement('video');
       v.src='assets/zombie-siege.mp4';v.controls=true;v.autoplay=true;v.playsInline=true;v.setAttribute('playsinline','');
       v.poster='assets/zombie-siege.jpg';v.preload='auto';
-      v.addEventListener('play',function(){if(bg&&!bg.paused)bg.pause();});
-      v.addEventListener('pause',function(){if(bg&&bg.paused&&!v.seeking){var q=bg.play();if(q&&q.catch)q.catch(function(){});}});
-      v.addEventListener('ended',function(){if(bg){var q=bg.play();if(q&&q.catch)q.catch(function(){});}});
+      watchContentVideo(v);
       fig.replaceChild(v,btn);
       var q=v.play();if(q&&q.catch)q.catch(function(){});
+    });
+  })();
+
+  (function(){
+    var btn=document.getElementById('copyNewsLink');
+    var status=document.getElementById('newsCopyStatus');
+    if(!btn||!status)return;
+    var link='https://thebardchat.github.io/vhdu-playbook/#breaking-news';
+    var label=btn.textContent;
+    var timer=0;
+    function showCopied(){
+      btn.textContent='Link Copied!';
+      status.className='news-live';
+      status.textContent='Link Copied!';
+      window.clearTimeout(timer);
+      timer=window.setTimeout(function(){
+        btn.textContent=label;
+        status.textContent='';
+      },2200);
+    }
+    function fallbackCopy(){
+      var ta=document.createElement('textarea');
+      ta.value=link;
+      ta.setAttribute('readonly','');
+      ta.style.position='fixed';
+      ta.style.opacity='0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      var ok=false;
+      try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);
+      if(ok)showCopied();
+      else{status.className='note';status.textContent=link;}
+    }
+    btn.addEventListener('click',function(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(link).then(showCopied).catch(fallbackCopy);
+      }else fallbackCopy();
     });
   })();
 
