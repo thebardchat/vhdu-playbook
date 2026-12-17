@@ -151,6 +151,8 @@
   .glossary div{padding:.65rem .8rem;border:1px solid var(--line);border-radius:.55rem;background:var(--panel)}
   dt{color:var(--gold);font-weight:700}dd{margin:0;color:var(--muted)}
   .fast-link{color:var(--gold);border-color:#976b53}
+  nav a.welcome-tab{color:#1a0c10;background:linear-gradient(180deg,#ffe7b0,#e2b15a);border-color:#c4162a;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px #ff4d5e88}
+  nav a.welcome-tab:hover{background:linear-gradient(180deg,#fff4d2,#f3c872);border-color:#ff4d5e;color:#1a0c10}
   nav a.breaking-tab{color:#fff8f4;background:linear-gradient(180deg,#ff4d5e,#b31224);border-color:#ffd397;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px #ffe9a866}
   nav a.breaking-tab:hover{background:linear-gradient(180deg,#ff6a78,#9a0f1f);border-color:#ffe9a8;color:#fff}
   @media(max-width:46rem){.week{columns:1}}
@@ -176,7 +178,7 @@
   .brief-steps p{font-size:.95rem;margin:.12rem 0 0;color:var(--muted)}
   .field-label{display:block;font-weight:700;margin:.5rem 0 .2rem}
   textarea{display:block;width:100%;min-height:11rem;resize:vertical;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:.75rem;border-radius:.55rem;font:inherit}
-  #mailCopyStatus,#svsCopyStatus,#newsCopyStatus{margin-left:.45rem}
+  #mailCopyStatus,#svsCopyStatus,#newsCopyStatus,#welcomeCopyStatus{margin-left:.45rem}
   #svsMail{min-height:19rem}
  
   .farm-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}
@@ -270,14 +272,14 @@
   .clip .go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5rem;min-height:3.2rem;padding:.6rem 1.3rem;border-radius:999px;border:2px solid #ffe9a8;background:linear-gradient(180deg,#ff4d5e,#c4162a);font:800 1.05rem/1 inherit;font-family:inherit;box-shadow:0 6px 24px #000c;white-space:nowrap}
   .clip .play:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
   .clip figcaption{padding:.6rem .8rem;font-size:.9rem;background:#150e13;color:var(--muted)}
-  /* Breaking News player */
-  #breaking-news{scroll-margin-top:.85rem;border-color:#c4162a;background:linear-gradient(165deg,#3a1522 0%,var(--card) 48%)}
-  #breaking-news:target{border-color:#ffd397}
-  @media(min-width:64rem){#breaking-news{scroll-margin-top:4.25rem}}
-  #breaking-news h2{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;color:var(--text)}
-  .breaking-badge{display:inline-flex;align-items:center;min-height:1.7em;padding:.14rem .62rem;border-radius:99px;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;border:1px solid #ffe9a8;font-size:.62em;font-weight:800;letter-spacing:.08em;line-height:1.2;text-shadow:none;box-shadow:inset 0 0 0 1px #ffd39755}
+  /* Welcome Home and Breaking News players */
+  #welcome-home,#breaking-news{scroll-margin-top:.85rem;border-color:#c4162a;background:linear-gradient(165deg,#3a1522 0%,var(--card) 48%)}
+  #welcome-home:target,#breaking-news:target{border-color:#ffd397}
+  @media(min-width:64rem){#welcome-home,#breaking-news{scroll-margin-top:4.25rem}}
+  #welcome-home h2,#breaking-news h2{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;color:var(--text)}
+  .breaking-badge,.welcome-badge{display:inline-flex;align-items:center;min-height:1.7em;padding:.14rem .62rem;border-radius:99px;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;border:1px solid #ffe9a8;font-size:.62em;font-weight:800;letter-spacing:.08em;line-height:1.2;text-shadow:none;box-shadow:inset 0 0 0 1px #ffd39755}
   .news-sep{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  #breaking-news .news-name{color:var(--gold)}
+  #welcome-home .news-name,#breaking-news .news-name{color:var(--gold)}
   .news-player{margin:.35rem 0 .7rem;border:1px solid #ffd397;border-radius:.8rem;overflow:hidden;background:#000;box-shadow:0 10px 28px #0008}
   .news-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;object-fit:contain}
   .news-credit{margin:0 0 .85rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:.6rem;background:#120c10;color:var(--text);font-size:1.02rem;line-height:1.5;text-shadow:none}
@@ -285,9 +287,9 @@
   .news-share{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .75rem;margin:0}
   .news-share .btn{margin:0}
   .news-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  #newsCopyStatus.note{font-weight:800;color:var(--gold);text-shadow:none}
-  html.vid #breaking-news{background:#2a1218d0}
-  html.vid .news-credit,html.vid .breaking-badge,html.vid .news-player{text-shadow:none}
+  #newsCopyStatus.note,#welcomeCopyStatus.note{font-weight:800;color:var(--gold);text-shadow:none}
+  html.vid #welcome-home,html.vid #breaking-news{background:#2a1218d0}
+  html.vid .news-credit,html.vid .breaking-badge,html.vid .welcome-badge,html.vid .news-player{text-shadow:none}
   .saga{margin:.9rem 0 0;padding:.75rem .9rem;border-left:4px solid var(--gold);background:#2a1820;border-radius:.35rem;font-weight:800;color:var(--gold);font-size:1.08rem}
   .family{margin:1rem auto;max-width:46rem;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:#150e13}
   .family img{display:block;width:100%;height:auto}
@@ -404,6 +406,7 @@
 </header>
 
 <nav aria-label="Playbook sections">
+  <a class="fast-link welcome-tab" href="#welcome-home">Welcome Home</a>
   <a class="fast-link breaking-tab" href="#breaking-news">Breaking News</a>
   <a href="#rule">Rule</a>
   <a href="#farming-rules">Farming Rules</a>
@@ -440,6 +443,27 @@
 <div class="sres" id="sres" hidden aria-live="polite"></div>
 <div class="sbar" id="sbar" role="search"><form id="sform" autocomplete="off"><input id="sq" type="search" placeholder="Search the playbook…" aria-label="Search the playbook" enterkeyhint="search" maxlength="60"><button type="submit">Search</button></form></div>
 <main id="main" tabindex="-1">
+
+<section id="welcome-home">
+  <div class="section-head">
+    <svg class="h-icon" aria-hidden="true"><use href="#i-heart"/></svg>
+    <div>
+      <p class="eyebrow">Comeback video</p>
+      <h2><span class="welcome-badge">WELCOME HOME</span><span class="news-sep">: </span><span class="news-name">"Red Top, Heavy Steel"</span></h2>
+    </div>
+  </div>
+  <p class="note">Tap play. The sound is on.</p>
+  <div class="news-player">
+    <video id="welcomeHomeVideo" controls playsinline preload="metadata" src="assets/welcome-home.mp4" width="1280" height="720" aria-label="Welcome Home: Red Top, Heavy Steel">
+      Your browser cannot play this video.
+    </video>
+  </div>
+  <p class="news-credit"><strong>Music by Gemini</strong> • <strong>Video by MOVIE MAKER</strong> <span>(made with Vampire Hunters Down Under alliance pictures &amp; videos)</span></p>
+  <p class="news-share">
+    <button class="btn" id="copyWelcomeLink" type="button">Copy Direct Link</button>
+    <span class="news-live" id="welcomeCopyStatus" role="status" aria-live="polite"></span>
+  </p>
+</section>
 
 <section id="breaking-news">
   <div class="section-head">
@@ -937,7 +961,7 @@ We are stronger when we work together.</textarea>
 <footer>
   <p>&lt;VHDU&gt; VampireHunters • State 788 • This is a fan-made alliance guide, not an official game site.</p>
   <p>More guides: <a href="pages/handbook.html">Hunter’s Handbook</a> • <a href="https://michaelwild.com/lastz/" target="_blank" rel="noopener noreferrer">MichaelWild’s fan-made field guide</a></p>
-  <p>Last updated: <span id="updated">Dec 12, 2026</span></p>
+  <p>Last updated: <span id="updated">Dec 17, 2026</span></p>
 </footer>
 
 <script>
@@ -1061,8 +1085,10 @@ We are stronger when we work together.</textarea>
   // One soundtrack at a time. A playing clip pauses the background trailer and any other clip.
   function contentVideos(){
     var list=[];
-    var news=document.getElementById('breakingNewsVideo');
-    if(news)list.push(news);
+    ['welcomeHomeVideo','breakingNewsVideo','trailer'].forEach(function(id){
+      var v=document.getElementById(id);
+      if(v)list.push(v);
+    });
     var siege=document.querySelector('#siegeClip video');
     if(siege)list.push(siege);
     return list;
@@ -1092,7 +1118,9 @@ We are stronger when we work together.</textarea>
     v.addEventListener('ended',function(){resumeTrailerIfIdle(v);});
   }
 
+  watchContentVideo(document.getElementById('welcomeHomeVideo'));
   watchContentVideo(document.getElementById('breakingNewsVideo'));
+  watchContentVideo(document.getElementById('trailer'));
 
   // Zombie Siege clip: tap to play with sound. The background trailer pauses while it plays.
   (function(){
@@ -1108,11 +1136,10 @@ We are stronger when we work together.</textarea>
     });
   })();
 
-  (function(){
-    var btn=document.getElementById('copyNewsLink');
-    var status=document.getElementById('newsCopyStatus');
+  function bindCopyLink(btnId,statusId,link){
+    var btn=document.getElementById(btnId);
+    var status=document.getElementById(statusId);
     if(!btn||!status)return;
-    var link='https://thebardchat.github.io/vhdu-playbook/#breaking-news';
     var label=btn.textContent;
     var timer=0;
     function showCopied(){
@@ -1145,7 +1172,9 @@ We are stronger when we work together.</textarea>
         navigator.clipboard.writeText(link).then(showCopied).catch(fallbackCopy);
       }else fallbackCopy();
     });
-  })();
+  }
+  bindCopyLink('copyWelcomeLink','welcomeCopyStatus','https://thebardchat.github.io/vhdu-playbook/#welcome-home');
+  bindCopyLink('copyNewsLink','newsCopyStatus','https://thebardchat.github.io/vhdu-playbook/#breaking-news');
 
   // Locked search bar: searches the page's own sections. No tracking, nothing is sent anywhere.
   (function(){
