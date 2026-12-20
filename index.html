@@ -4,16 +4,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VHDU VampireHunters — Alliance Playbook</title>
-<meta name="description" content="Playbook, checklists, and rules for the VHDU VampireHunters alliance in Last Z: Survival Shooter (State 788).">
+<meta name="description" content="Playbook, checklists, and rules for the VHDU VampireHunters alliance in Last Z: Survival Shooter (State 788). Watch Iron Against the Ice: https://thebardchat.github.io/vhdu-playbook/#iron-against-the-ice">
 <meta property="og:type" content="website">
 <meta property="og:title" content="VHDU VampireHunters Alliance Playbook">
-<meta property="og:description" content="Playbook, checklists, and rules for the VHDU VampireHunters alliance in Last Z: Survival Shooter (State 788).">
+<meta property="og:description" content="Playbook, checklists, and rules for the VHDU VampireHunters alliance in Last Z: Survival Shooter (State 788). Watch Iron Against the Ice: https://thebardchat.github.io/vhdu-playbook/#iron-against-the-ice">
 <meta property="og:url" content="https://thebardchat.github.io/vhdu-playbook/">
-<meta property="og:image" content="https://thebardchat.github.io/vhdu-playbook/assets/social-preview.jpg">
+<meta property="og:image" content="https://thebardchat.github.io/vhdu-playbook/assets/iron-against-the-ice.jpg">
 <meta property="og:image:width" content="1280">
-<meta property="og:image:height" content="640">
+<meta property="og:image:height" content="720">
+<meta property="og:video" content="https://thebardchat.github.io/vhdu-playbook/assets/iron-against-the-ice.mp4">
+<meta property="og:video:type" content="video/mp4">
+<meta property="og:video:width" content="1280">
+<meta property="og:video:height" content="720">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://thebardchat.github.io/vhdu-playbook/assets/social-preview.jpg">
+<meta name="twitter:image" content="https://thebardchat.github.io/vhdu-playbook/assets/iron-against-the-ice.jpg">
 <style>
   :root{
     color-scheme:dark;
@@ -151,6 +155,8 @@
   .glossary div{padding:.65rem .8rem;border:1px solid var(--line);border-radius:.55rem;background:var(--panel)}
   dt{color:var(--gold);font-weight:700}dd{margin:0;color:var(--muted)}
   .fast-link{color:var(--gold);border-color:#976b53}
+  nav a.iron-tab{color:#1a0c10;background:linear-gradient(180deg,#fff8e4,#f0c56a);border-color:#c4162a;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px #ff4d5e88}
+  nav a.iron-tab:hover{background:linear-gradient(180deg,#fffdf4,#ffd397);border-color:#ff4d5e;color:#1a0c10}
   nav a.welcome-tab{color:#1a0c10;background:linear-gradient(180deg,#ffe7b0,#e2b15a);border-color:#c4162a;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px #ff4d5e88}
   nav a.welcome-tab:hover{background:linear-gradient(180deg,#fff4d2,#f3c872);border-color:#ff4d5e;color:#1a0c10}
   nav a.breaking-tab{color:#fff8f4;background:linear-gradient(180deg,#ff4d5e,#b31224);border-color:#ffd397;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px #ffe9a866}
@@ -178,7 +184,7 @@
   .brief-steps p{font-size:.95rem;margin:.12rem 0 0;color:var(--muted)}
   .field-label{display:block;font-weight:700;margin:.5rem 0 .2rem}
   textarea{display:block;width:100%;min-height:11rem;resize:vertical;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:.75rem;border-radius:.55rem;font:inherit}
-  #mailCopyStatus,#svsCopyStatus,#newsCopyStatus,#welcomeCopyStatus{margin-left:.45rem}
+  #mailCopyStatus,#svsCopyStatus,#newsCopyStatus,#welcomeCopyStatus,#ironCopyStatus{margin-left:.45rem}
   #svsMail{min-height:19rem}
  
   .farm-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}
@@ -272,14 +278,14 @@
   .clip .go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5rem;min-height:3.2rem;padding:.6rem 1.3rem;border-radius:999px;border:2px solid #ffe9a8;background:linear-gradient(180deg,#ff4d5e,#c4162a);font:800 1.05rem/1 inherit;font-family:inherit;box-shadow:0 6px 24px #000c;white-space:nowrap}
   .clip .play:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
   .clip figcaption{padding:.6rem .8rem;font-size:.9rem;background:#150e13;color:var(--muted)}
-  /* Welcome Home and Breaking News players */
-  #welcome-home,#breaking-news{scroll-margin-top:.85rem;border-color:#c4162a;background:linear-gradient(165deg,#3a1522 0%,var(--card) 48%)}
-  #welcome-home:target,#breaking-news:target{border-color:#ffd397}
-  @media(min-width:64rem){#welcome-home,#breaking-news{scroll-margin-top:4.25rem}}
-  #welcome-home h2,#breaking-news h2{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;color:var(--text)}
-  .breaking-badge,.welcome-badge{display:inline-flex;align-items:center;min-height:1.7em;padding:.14rem .62rem;border-radius:99px;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;border:1px solid #ffe9a8;font-size:.62em;font-weight:800;letter-spacing:.08em;line-height:1.2;text-shadow:none;box-shadow:inset 0 0 0 1px #ffd39755}
+  /* Iron Against the Ice, Welcome Home, and Breaking News players */
+  #iron-against-the-ice,#welcome-home,#breaking-news{scroll-margin-top:.85rem;border-color:#c4162a;background:linear-gradient(165deg,#3a1522 0%,var(--card) 48%)}
+  #iron-against-the-ice:target,#welcome-home:target,#breaking-news:target{border-color:#ffd397}
+  @media(min-width:64rem){#iron-against-the-ice,#welcome-home,#breaking-news{scroll-margin-top:4.25rem}}
+  #iron-against-the-ice h2,#welcome-home h2,#breaking-news h2{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;color:var(--text)}
+  .breaking-badge,.welcome-badge,.iron-badge{display:inline-flex;align-items:center;min-height:1.7em;padding:.14rem .62rem;border-radius:99px;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;border:1px solid #ffe9a8;font-size:.62em;font-weight:800;letter-spacing:.08em;line-height:1.2;text-shadow:none;box-shadow:inset 0 0 0 1px #ffd39755}
   .news-sep{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  #welcome-home .news-name,#breaking-news .news-name{color:var(--gold)}
+  #iron-against-the-ice .news-name,#welcome-home .news-name,#breaking-news .news-name{color:var(--gold)}
   .news-player{margin:.35rem 0 .7rem;border:1px solid #ffd397;border-radius:.8rem;overflow:hidden;background:#000;box-shadow:0 10px 28px #0008}
   .news-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;object-fit:contain}
   .news-credit{margin:0 0 .85rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:.6rem;background:#120c10;color:var(--text);font-size:1.02rem;line-height:1.5;text-shadow:none}
@@ -287,9 +293,9 @@
   .news-share{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .75rem;margin:0}
   .news-share .btn{margin:0}
   .news-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  #newsCopyStatus.note,#welcomeCopyStatus.note{font-weight:800;color:var(--gold);text-shadow:none}
-  html.vid #welcome-home,html.vid #breaking-news{background:#2a1218d0}
-  html.vid .news-credit,html.vid .breaking-badge,html.vid .welcome-badge,html.vid .news-player{text-shadow:none}
+  #newsCopyStatus.note,#welcomeCopyStatus.note,#ironCopyStatus.note{font-weight:800;color:var(--gold);text-shadow:none}
+  html.vid #iron-against-the-ice,html.vid #welcome-home,html.vid #breaking-news{background:#2a1218d0}
+  html.vid .news-credit,html.vid .breaking-badge,html.vid .welcome-badge,html.vid .iron-badge,html.vid .news-player{text-shadow:none}
   .saga{margin:.9rem 0 0;padding:.75rem .9rem;border-left:4px solid var(--gold);background:#2a1820;border-radius:.35rem;font-weight:800;color:var(--gold);font-size:1.08rem}
   .family{margin:1rem auto;max-width:46rem;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:#150e13}
   .family img{display:block;width:100%;height:auto}
@@ -406,6 +412,7 @@
 </header>
 
 <nav aria-label="Playbook sections">
+  <a class="fast-link iron-tab" href="#iron-against-the-ice">Iron Against the Ice</a>
   <a class="fast-link welcome-tab" href="#welcome-home">Welcome Home</a>
   <a class="fast-link breaking-tab" href="#breaking-news">Breaking News</a>
   <a href="#rule">Rule</a>
@@ -443,6 +450,28 @@
 <div class="sres" id="sres" hidden aria-live="polite"></div>
 <div class="sbar" id="sbar" role="search"><form id="sform" autocomplete="off"><input id="sq" type="search" placeholder="Search the playbook…" aria-label="Search the playbook" enterkeyhint="search" maxlength="60"><button type="submit">Search</button></form></div>
 <main id="main" tabindex="-1">
+
+<section id="iron-against-the-ice">
+  <div class="section-head">
+    <svg class="h-icon" aria-hidden="true"><use href="#i-star"/></svg>
+    <div>
+      <p class="eyebrow">Winter's Coming</p>
+      <h2><span class="iron-badge">NEW VIDEO</span><span class="news-sep">: </span><span class="news-name">Iron Against the Ice</span></h2>
+    </div>
+  </div>
+  <p class="note">Tap play. The sound is on.</p>
+  <div class="news-player">
+    <video id="ironAgainstTheIceVideo" controls playsinline preload="metadata" poster="assets/iron-against-the-ice.jpg" src="assets/iron-against-the-ice.mp4" width="1280" height="720" aria-label="Iron Against the Ice: Winter's Coming">
+      Your browser cannot play this video.
+    </video>
+  </div>
+  <p class="news-credit">Heavy metal music video for the VHDU Alliance. Special thanks to our Fearless Leader InvictusBeard.</p>
+  <p class="news-credit"><strong>Music by Gemini</strong> — <strong>'Iron Against the Ice'</strong> • <strong>Video by MOVIE MAKER</strong> • Vampire Hunters Down Under (VHDU) Alliance Media</p>
+  <p class="news-share">
+    <button class="btn" id="copyIronLink" type="button">Copy Direct Link</button>
+    <span class="news-live" id="ironCopyStatus" role="status" aria-live="polite"></span>
+  </p>
+</section>
 
 <section id="welcome-home">
   <div class="section-head">
@@ -961,7 +990,7 @@ We are stronger when we work together.</textarea>
 <footer>
   <p>&lt;VHDU&gt; VampireHunters • State 788 • This is a fan-made alliance guide, not an official game site.</p>
   <p>More guides: <a href="pages/handbook.html">Hunter’s Handbook</a> • <a href="https://michaelwild.com/lastz/" target="_blank" rel="noopener noreferrer">MichaelWild’s fan-made field guide</a></p>
-  <p>Last updated: <span id="updated">Dec 17, 2026</span></p>
+  <p>Last updated: <span id="updated">Dec 20, 2026</span></p>
 </footer>
 
 <script>
@@ -1085,7 +1114,7 @@ We are stronger when we work together.</textarea>
   // One soundtrack at a time. A playing clip pauses the background trailer and any other clip.
   function contentVideos(){
     var list=[];
-    ['welcomeHomeVideo','breakingNewsVideo','trailer'].forEach(function(id){
+    ['ironAgainstTheIceVideo','welcomeHomeVideo','breakingNewsVideo','trailer'].forEach(function(id){
       var v=document.getElementById(id);
       if(v)list.push(v);
     });
@@ -1118,6 +1147,7 @@ We are stronger when we work together.</textarea>
     v.addEventListener('ended',function(){resumeTrailerIfIdle(v);});
   }
 
+  watchContentVideo(document.getElementById('ironAgainstTheIceVideo'));
   watchContentVideo(document.getElementById('welcomeHomeVideo'));
   watchContentVideo(document.getElementById('breakingNewsVideo'));
   watchContentVideo(document.getElementById('trailer'));
@@ -1173,6 +1203,7 @@ We are stronger when we work together.</textarea>
       }else fallbackCopy();
     });
   }
+  bindCopyLink('copyIronLink','ironCopyStatus','https://thebardchat.github.io/vhdu-playbook/#iron-against-the-ice');
   bindCopyLink('copyWelcomeLink','welcomeCopyStatus','https://thebardchat.github.io/vhdu-playbook/#welcome-home');
   bindCopyLink('copyNewsLink','newsCopyStatus','https://thebardchat.github.io/vhdu-playbook/#breaking-news');
 
@@ -1209,7 +1240,7 @@ We are stronger when we work together.</textarea>
       var words=raw.replace(/[^a-z0-9\s'-]/g,' ').split(/\s+/).filter(Boolean),hits=[];
       // Shortcuts: skip filler words, and let common short names find the right section.
       var skip=' a an the how do does did i to my is are what whats when where why who can we of in for on and you it should get me us our be this that with or if someone anyone people player players '.split(' ');
-      var alias={tp:['teleport'],tele:['teleport'],portal:['teleport'],relocate:['teleport'],vw:['volcano'],svs:['svs'],avs:['duel'],hq:['hq'],base:['hq'],bubble:['shield'],tank:['tanks'],mud:['mud'],grass:['grass'],join:['join','recruit'],recruit:['recruit'],help:['rule','new player'],start:['new player'],begin:['new player'],newbie:['new player'],rules:['rule'],mail:['mail'],zs:['zombie siege'],eb:['enemy buster'],buster:['enemy buster'],claim:['claim all'],chopper:['chopper'],radar:['radar','stash'],clip:['clip','zombie siege'],video:['clip','zombie siege','trailer'],watch:['clip','zombie siege'],saga:['saga'],handbook:['handbook'],guide:['guide','handbook'],guides:['guide','handbook'],kick:['kick'],siege:['zombie siege'],times:['time'],reset:['reset'],points:['points','point'],cheetah:['cheetah'],plugin:['cheetah','plugin'],plugins:['cheetah','plugin'],star:['cheetah','star-up'],fodder:['cheetah','fodder'],armored:['cheetah'],vehicle:['cheetah']};
+      var alias={tp:['teleport'],tele:['teleport'],portal:['teleport'],relocate:['teleport'],vw:['volcano'],svs:['svs'],avs:['duel'],hq:['hq'],base:['hq'],bubble:['shield'],tank:['tanks'],mud:['mud'],grass:['grass'],join:['join','recruit'],recruit:['recruit'],help:['rule','new player'],start:['new player'],begin:['new player'],newbie:['new player'],rules:['rule'],mail:['mail'],zs:['zombie siege'],eb:['enemy buster'],buster:['enemy buster'],claim:['claim all'],chopper:['chopper'],radar:['radar','stash'],clip:['clip','zombie siege'],video:['clip','zombie siege','trailer','iron against the ice','welcome home','breaking news'],watch:['clip','zombie siege','iron against the ice'],saga:['saga'],handbook:['handbook'],guide:['guide','handbook'],guides:['guide','handbook'],kick:['kick'],siege:['zombie siege'],times:['time'],reset:['reset'],points:['points','point'],cheetah:['cheetah'],plugin:['cheetah','plugin'],plugins:['cheetah','plugin'],star:['cheetah','star-up'],fodder:['cheetah','fodder'],armored:['cheetah'],vehicle:['cheetah'],iron:['iron against the ice'],ice:['iron against the ice'],winter:['iron against the ice','winter'],music:['iron against the ice','welcome home','breaking news']};
       var terms=words.filter(function(w){return skip.indexOf(w)<0;});
       if(!terms.length)terms=words;
       var groups=terms.map(function(w){
