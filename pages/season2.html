@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Season 2 — Frost Era Guide • Winter Is Coming | VHDU VampireHunters</title>
+<meta name="description" content="Winter Is Coming. The VHDU VampireHunters guide to Last Z Season 2, the Frost Era: Day 1 plan, resources, buildings, mastery, hunting, weekly events, and a checklist. State 788.">
+<meta name="theme-color" content="#0b0d16">
+<link rel="canonical" href="https://thebardchat.github.io/vhdu-playbook/pages/season2.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="VHDU VampireHunters Playbook">
+<meta property="og:title" content="Winter Is Coming — Season 2 Frost Era Guide | VHDU">
+<meta property="og:description" content="The VHDU VampireHunters guide to Last Z Season 2, the Frost Era. Day 1 plan, Icebloom and Frost Cores, buildings, mastery, hunting, weekly events, and a checklist.">
+<meta property="og:url" content="https://thebardchat.github.io/vhdu-playbook/pages/season2.html">
+<meta property="og:image" content="https://thebardchat.github.io/vhdu-playbook/assets/s2-social.webp">
+<meta property="og:image:type" content="image/webp">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta property="og:image:alt" content="A frost yeti with ice crystals and glowing red eyes beside the words Winter Is Coming, Season 2 Frost Era Guide, VHDU.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Winter Is Coming — Season 2 Frost Era Guide | VHDU">
+<meta name="twitter:description" content="The VHDU VampireHunters guide to Last Z Season 2, the Frost Era.">
+<meta name="twitter:image" content="https://thebardchat.github.io/vhdu-playbook/assets/s2-social.webp">
+<style>
+:root{color-scheme:dark;--bg:#0c0e16;--card:#151826;--panel:#10131e;--line:#343a52;--ice-line:#3d5374;--text:#f4f7ff;--muted:#c3c9dc;--accent:#ffa09a;--gold:#ffd397;--ice:#9fdcff;--ice2:#d9f3ff;--red:#ff4d5e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:4.6rem}
+body{margin:0;color:var(--text);background:radial-gradient(ellipse at 80% 0%,#15243d 0%,transparent 55%),radial-gradient(ellipse at 0% 30%,#2a1420 0%,transparent 45%),var(--bg);font:1.05rem/1.65 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden}
+a{color:var(--accent);text-underline-offset:.18em}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.skip{position:fixed;top:.6rem;left:.7rem;z-index:60;transform:translateY(-180%);background:#111;padding:.6rem 1rem}
+.skip:focus{transform:none}
+#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:.7}
+body>*:not(#snow):not(.skip){position:relative;z-index:1}
+
+/* HERO */
+.hero{position:relative;isolation:isolate;overflow:hidden;min-height:min(92svh,52rem);display:flex;align-items:flex-end;border-bottom:1px solid var(--ice-line)}
+.hero-bg{position:absolute;inset:0;z-index:-3;background:#0a0c14 url(../assets/s2-saloon.webp) center 40%/cover no-repeat;filter:blur(3px) brightness(.55) saturate(.8);transform:scale(1.06)}
+.hero-yeti{position:absolute;z-index:-2;right:-12%;top:0;height:78%;width:auto;max-width:none;
+  -webkit-mask-image:radial-gradient(ellipse 70% 80% at 55% 40%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 80% at 55% 40%,#000 55%,transparent 100%);
+  filter:drop-shadow(0 0 40px #6cc4ff55)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,#0c0e1600 20%,#0c0e16cc 62%,#0c0e16 100%),linear-gradient(90deg,#0c0e16d9 0%,#0c0e1655 60%,#0c0e1600 100%)}
+.hero-in{position:relative;width:100%;max-width:72rem;margin:0 auto;padding:clamp(9rem,34vh,20rem) 1rem 2.2rem}
+.brand{display:flex;align-items:center;gap:.7rem;margin:0 0 .9rem}
+.brand svg{width:2.9rem;height:2.9rem;flex:none;filter:drop-shadow(0 3px 10px #ff4d5e55)}
+.eyebrow{margin:0;color:var(--gold);font:700 .76rem/1.4 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase}
+.kicker{margin:.1rem 0 0;font-weight:800;letter-spacing:.2em;font-size:clamp(.95rem,3.6vw,1.25rem);color:var(--ice2);text-transform:uppercase;text-shadow:0 0 14px #6cc4ffaa}
+h1.tag{margin:.15rem 0 .4rem;font-weight:900;line-height:.9;letter-spacing:.01em;font-size:clamp(3.3rem,16vw,7.6rem);text-transform:uppercase;
+  background:linear-gradient(180deg,#ffffff 0%,#e6f7ff 38%,#9fdcff 70%,#5aa8e6 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 0 18px #6cc4ff99) drop-shadow(0 3px 0 #0a1a30)}
+h1.tag span{display:block}
+.frost-rule{display:flex;align-items:center;gap:.7rem;max-width:34rem;margin:.6rem 0}
+.frost-rule::before,.frost-rule::after{content:"";height:2px;flex:1;background:linear-gradient(90deg,#9fdcff,transparent)}
+.frost-rule::before{background:linear-gradient(90deg,transparent,#ff4d5e)}
+.frost-rule svg{width:1.8rem;height:1.8rem;flex:none;color:var(--ice2);filter:drop-shadow(0 0 8px #9fdcff)}
+.lede{max-width:36rem;margin:.4rem 0 0;font-size:clamp(1.02rem,2.4vw,1.22rem);color:#e6ecfa}
+.actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1.1rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.66rem 1rem;border-radius:.55rem;background:linear-gradient(180deg,#c9efff,#7fc4f2);color:#07182a;text-decoration:none;font-weight:800;border:1px solid transparent;font-size:.98rem;box-shadow:0 0 18px #6cc4ff44}
+.btn.alt{background:transparent;border-color:var(--accent);color:var(--accent);box-shadow:none}
+.btn.gold{background:transparent;border-color:#916747;color:var(--gold);box-shadow:none}
+@media(min-width:48rem){
+  .hero{min-height:40rem;align-items:center}
+  .hero-yeti{right:2%;height:100%;top:0}
+  .hero-in{padding-top:4rem;padding-bottom:4rem}
+}
+
+/* NAV */
+nav{position:sticky!important;top:0;z-index:50!important;display:flex;justify-content:safe center;gap:.4rem;overflow-x:auto;white-space:nowrap;padding:.55rem .75rem;background:#0e111bee;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--ice-line);scrollbar-width:thin}
+nav a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 .75rem;border:1px solid var(--line);border-radius:.55rem;color:var(--text);text-decoration:none;font-size:.88rem;font-weight:650}
+nav a:hover{border-color:var(--ice)}
+nav a.home{background:var(--accent);color:#230b14;border-color:var(--accent)}
+
+main{max-width:64rem;margin:0 auto;padding:1rem .75rem 3rem}
+section{position:relative;margin:0 0 1.1rem;padding:clamp(1rem,3.5vw,1.8rem);background:linear-gradient(160deg,#171b2b,#131624);border:1px solid var(--line);border-radius:1rem;box-shadow:inset 0 1px 0 #ffffff0d}
+section::before{content:"";position:absolute;left:1rem;right:1rem;top:-1px;height:2px;background:linear-gradient(90deg,transparent,#9fdcff88,transparent)}
+section:target{border-color:var(--ice)}
+.head{display:flex;align-items:center;gap:.8rem;margin-bottom:.4rem}
+.head .ico{display:grid;place-items:center;width:2.8rem;height:2.8rem;flex:none;border:1px solid #4d6a90;border-radius:.65rem;background:#14203a;font-size:1.35rem;line-height:1}
+h2{margin:0;font-size:1.45rem;line-height:1.2;color:var(--ice2);text-wrap:balance}
+.head p{margin:0;color:var(--muted);font-size:.92rem}
+h3{margin:1rem 0 .3rem;font-size:1.06rem;color:var(--gold)}
+p{margin:.55rem 0 .85rem}
+ul,ol{padding-left:1.35rem;margin:.5rem 0}
+li{margin:.38rem 0}
+li::marker{color:var(--ice)}
+.note{color:var(--muted);font-size:.94rem}
+.test{display:inline-block;font-size:.72rem;padding:.06rem .45rem;border-radius:99px;border:1px solid #785a36;color:var(--gold);margin-left:.25rem;white-space:nowrap;vertical-align:baseline}
+.callout{margin:.9rem 0;padding:.75rem .9rem;border-left:4px solid var(--ice);border-radius:.35rem;background:#12233a}
+.callout.red{border-left-color:var(--red);background:#2c1520}
+.grid{display:grid;gap:.7rem;margin:.9rem 0;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.box{min-width:0;padding:.9rem;background:var(--panel);border:1px solid var(--line);border-top:3px solid #5aa8e6;border-radius:.72rem}
+.box h3{margin:0 0 .3rem}.box p{margin:0 0 .4rem}.box ul{margin:.2rem 0}
+.res{font-size:1.6rem;line-height:1}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:.65rem;margin:.9rem 0}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{padding:.6rem .7rem;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--gold);background:var(--panel);font-size:.76rem;text-transform:uppercase;letter-spacing:.04em}
+tbody tr:nth-child(even){background:#ffffff06}
+tbody tr:last-child td{border-bottom:0}
+td.day{white-space:nowrap;font-weight:750;color:var(--ice2)}
+
+/* steps */
+ol.steps{list-style:none;padding:0;counter-reset:s}
+ol.steps li{counter-increment:s;position:relative;padding:.55rem .6rem .55rem 3.2rem;margin:.45rem 0;background:var(--panel);border:1px solid var(--line);border-radius:.6rem}
+ol.steps li::before{content:counter(s);position:absolute;left:.6rem;top:.55rem;width:2rem;height:2rem;display:grid;place-items:center;border-radius:.45rem;background:#14203a;border:1px solid #4d6a90;color:var(--ice2);font-weight:800}
+
+/* video slot */
+.mv{padding:0;overflow:hidden;border-color:var(--ice-line)}
+.mv::before{display:none}
+.mv-frame{position:relative;aspect-ratio:1026/561;background:#000}
+.mv-frame img{display:block;width:100%;height:100%;object-fit:cover;filter:saturate(.9)}
+.mv-frame::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#07101f33,#07101f00 40%,#0b0d16cc),radial-gradient(ellipse at 50% 50%,transparent 40%,#0b1a33aa)}
+.mv-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;display:flex;flex-direction:column;align-items:center;gap:.35rem;text-align:center;padding:.7rem 1.1rem;border-radius:.8rem;background:#070b16b8;border:1px solid #9fdcff77;backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);max-width:90%}
+.mv-badge strong{font-size:clamp(1.3rem,6vw,2.4rem);letter-spacing:.06em;text-transform:uppercase;color:var(--ice2);text-shadow:0 0 16px #6cc4ffcc;line-height:1}
+.mv-badge span{color:var(--gold);font-weight:750;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem}
+.mv-cap{padding:.9rem clamp(1rem,3.5vw,1.8rem) 1.1rem}
+.mv-cap h2{margin-bottom:.2rem}
+.mv-links{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.4rem}
+.mv-links .btn{margin:0}
+
+/* calendar strip */
+.week{display:grid;gap:.55rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,8.5rem),1fr));margin:.9rem 0}
+.week div{padding:.7rem .75rem;border-radius:.65rem;background:var(--panel);border:1px solid var(--line)}
+.week b{display:block;color:var(--ice2);letter-spacing:.08em;text-transform:uppercase;font-size:.82rem}
+.week span{display:block;font-size:.93rem}
+
+/* pacing */
+.pace{display:grid;gap:.7rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin:.9rem 0}
+.pace div{position:relative;padding:1rem .9rem .9rem;border-radius:.75rem;background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--ice)}
+.pace div:nth-child(2){border-top-color:var(--gold)}
+.pace div:nth-child(3){border-top-color:var(--red)}
+.pace b{display:block;font-size:1.1rem;color:var(--ice2)}
+.pace div:nth-child(2) b{color:var(--gold)}
+.pace div:nth-child(3) b{color:var(--accent)}
+
+/* checklist */
+.check{list-style:none;padding:0;margin:.5rem 0}
+.check li{margin:.4rem 0}
+.check label{display:flex;gap:.7rem;align-items:flex-start;min-height:44px;padding:.55rem .7rem;border:1px solid var(--line);border-radius:.5rem;background:var(--panel);cursor:pointer}
+.check label:hover,.check label:focus-within{border-color:var(--ice)}
+.check label:has(input:checked){background:#13283d;border-color:#5aa8e6}
+.check label:has(input:checked) span{text-decoration:line-through;color:var(--muted)}
+.check input{width:1.2rem;height:1.2rem;margin-top:.25rem;flex:none;accent-color:#7fc4f2}
+.meter{height:.7rem;border-radius:99px;background:#0a0d16;border:1px solid var(--line);overflow:hidden;margin:.6rem 0 .2rem}
+.meter i{display:block;height:100%;width:0;background:linear-gradient(90deg,#5aa8e6,#d9f3ff);transition:width .3s}
+button{min-height:44px;padding:.4rem .9rem;border-radius:.5rem;border:1px solid #4d6a90;background:var(--panel);color:var(--text);font:inherit;cursor:pointer}
+button:hover{border-color:var(--ice)}
+.up{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem 2.5rem;border-top:1px solid var(--ice-line)}
+@media(max-width:30rem){.actions .btn,.mv-links .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#snow{display:none}.meter i{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to guide</a>
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<header class="hero" id="top">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <img class="hero-yeti" src="../assets/s2-yeti.webp" width="1100" height="1650" alt="A giant frost yeti with ice crystals on its back and glowing red eyes." fetchpriority="high" decoding="async">
+  <div class="hero-in">
+    <div class="brand">
+      <svg viewBox="0 0 96 96" role="img" aria-label="VHDU emblem: crescent moon with fangs">
+        <circle cx="48" cy="48" r="44" fill="#1c1017" stroke="#ffd397" stroke-width="2.5"/>
+        <circle cx="48" cy="48" r="38" fill="none" stroke="#ff4d5e" stroke-width="1" stroke-dasharray="2 4"/>
+        <circle cx="44" cy="43" r="25" fill="#ffd397"/>
+        <circle cx="55" cy="36" r="22" fill="#1c1017"/>
+        <path d="M33 66L42 66L37.500 83ZM54 66L63 66L58.500 83Z" fill="#fff4e0" stroke="#ff4d5e" stroke-width="2" stroke-linejoin="round"/>
+      </svg>
+      <div><p class="eyebrow">&lt;VHDU&gt; VampireHunters • State 788</p><p class="kicker">Season 2 — Frost Era</p></div>
+    </div>
+    <h1 class="tag"><span>Winter Is</span><span>Coming</span></h1>
+    <div class="frost-rule" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M12 5l-2.2 2M12 5l2.2 2M12 19l-2.2-2M12 19l2.2-2M5.6 8.3l.3 3M5.6 8.3l3-.8M18.4 15.7l-.3-3M18.4 15.7l-3 .8M5.6 15.7l3 .8M5.6 15.7l.3-3M18.4 8.3l-3-.8M18.4 8.3l-.3 3"/></svg></div>
+    <p class="lede">The frost giant is awake. Eight weeks on a frozen map, and virus resistance decides who hunts the big monsters. Here is the VHDU plan, from the first hour to the last day.</p>
+    <div class="actions">
+      <a class="btn" href="#day1">Start with Day 1</a>
+      <a class="btn alt" href="#checklist">My checklist</a>
+      <a class="btn gold" href="#video">Winter Is Coming video</a>
+    </div>
+  </div>
+</header>
+
+<nav aria-label="Season 2 guide sections">
+  <a class="home" href="../index.html">← Playbook</a>
+  <a href="#video">Video</a>
+  <a href="#overview">Overview</a>
+  <a href="#before">Before</a>
+  <a href="#day1">Day 1</a>
+  <a href="#resources">Resources</a>
+  <a href="#buildings">Buildings</a>
+  <a href="#mastery">Mastery</a>
+  <a href="#hunting">Hunting</a>
+  <a href="#week">Weekly Events</a>
+  <a href="#snowman">Snowman</a>
+  <a href="#heroes">Heroes</a>
+  <a href="#glory">Glory Wars</a>
+  <a href="#pacing">Pacing</a>
+  <a href="#avoid">Avoid</a>
+  <a href="#end">Season End</a>
+  <a href="#checklist">Checklist</a>
+</nav>
+
+<main id="main" tabindex="-1">
+
+<section class="mv" id="video" aria-labelledby="video-h">
+  <div class="mv-frame">
+    <img src="../assets/s2-saloon.webp" width="1026" height="561" alt="A masked guitarist plays on a frozen saloon stage while a fight breaks out behind him in the cold fog." loading="lazy" decoding="async">
+    <div class="mv-badge"><strong>Winter Is Coming</strong><span>Music video • Coming soon</span></div>
+  </div>
+  <div class="mv-cap">
+    <p class="eyebrow">VHDU Alliance Media</p>
+    <h2 id="video-h">Winter Is Coming — the music video</h2>
+    <p>MOVIE MAKER is finishing our new music video, <strong>Winter Is Coming</strong>. It will play right here when it is ready.</p>
+    <div class="mv-links"><a class="btn alt" href="../index.html#iron-against-the-ice">Watch Iron Against the Ice while you wait →</a></div>
+  </div>
+</section>
+
+<section id="overview">
+  <div class="head"><span class="ico" aria-hidden="true">❄️</span><div><h2>The Frost Era in one minute</h2><p>What changes in Season 2</p></div></div>
+  <ul>
+    <li><strong>8 weeks. 4 states. One frozen map.</strong> Every city starts over.</li>
+    <li><strong>It is a race for virus resistance.</strong> More resistance lets you beat bigger monsters. Bigger monsters drop more Frost Cores. More cores raise your resistance again.</li>
+    <li><strong>Week 1 matters most.</strong> Fall behind early and it is hard to catch up.</li>
+    <li><strong>Season buildings live on the world map</strong>, inside the range of an Alliance Center, not inside your HQ.</li>
+    <li><strong>New enemies:</strong> Frostbanes (rallies only), Snow Leopards (solo hits), and giant Yetis.</li>
+    <li><strong>New at your HQ:</strong> a Snowman you upgrade with snowballs, and a Mastery Hall with Combat and Support trees.</li>
+  </ul>
+  <div class="callout"><strong>Still here from Season 1:</strong> Radar Events, Canyon Clash, the Tyrant, Fury Lord, Danger Lurks, and the Arena. Wood, Food, Zents, and Electricity still matter too. Not everything changes.</div>
+  <p class="note"><span class="test">CHECK IN GAME</span> Guides from other servers do not always match ours. When your game screen says something different, trust the game.</p>
+</section>
+
+<section id="before">
+  <div class="head"><span class="ico" aria-hidden="true">🎒</span><div><h2>Before the season opens</h2><p>Pack your bags while you still can</p></div></div>
+  <ul>
+    <li><strong>Save</strong> speedups, Food, Wood, Iron, and Zents.</li>
+    <li><strong>Walk in with at least 5,000–6,000 fuel.</strong> Every monster hit costs fuel. No fuel means no hunting, and no hunting means no Frost Cores.</li>
+    <li><strong>Keep maxing Olivia, Scarlett, and Evelyn.</strong> They awaken in a later season.</li>
+    <li><strong>Never put universal shards on Katrina.</strong></li>
+    <li>Agree with your R5 and R4 <strong>before the season opens</strong> where Alliance Center 1 will go.</li>
+  </ul>
+</section>
+
+<section id="day1">
+  <div class="head"><span class="ico" aria-hidden="true">🌅</span><div><h2>Day 1 — the first 24 hours</h2><p>Build the engine before you fight</p></div></div>
+  <ol class="steps">
+    <li><strong>Wait.</strong> Do not place seasonal buildings until your R5 or R4 puts down <strong>Alliance Center 1</strong>. It should go inside our territory, near the hive, right at the start.</li>
+    <li><strong>Place your buildings</strong> inside Alliance Center range, where leadership tells you. Placement is a team job.</li>
+    <li><strong>Fill every Smart Greenhouse slot first.</strong> More greenhouses means Icebloom sooner.</li>
+    <li><strong>Then take turns:</strong> upgrade a greenhouse, then the Bio Lab, then a greenhouse again. Never leave the Bio Lab sitting idle. Each Bio Lab level adds virus resistance and Mastery XP.</li>
+    <li><strong>Push the Bio Lab as high as you can before your first rallies.</strong> After each rally, check if you can upgrade it again.</li>
+    <li><strong>Rally Frostbanes</strong>, and always rally the highest Frostbane level you can beat. Higher levels give better rewards.</li>
+    <li><strong>Put Mastery points into Support first</strong> (see Mastery below).</li>
+    <li><strong>Collect Icebloom often.</strong> A full greenhouse stops growing.</li>
+  </ol>
+  <div class="callout red"><strong>Do not</strong> rush the Icy Arsenal or Icy Fort on Day 1. Get your virus resistance up first.</div>
+</section>
+
+<section id="resources">
+  <div class="head"><span class="ico" aria-hidden="true">💎</span><div><h2>Season resources</h2><p>Three new things to collect</p></div></div>
+  <div class="grid">
+    <div class="box"><p class="res" aria-hidden="true">🌸</p><h3>Icebloom</h3><p>Grows in your Smart Greenhouses. Also comes from some world drops and rewards.</p><p><strong>Used for:</strong> upgrading buildings and new research.</p><p><strong>Tip:</strong> collect often. A full greenhouse wastes growth.</p></div>
+    <div class="box"><p class="res" aria-hidden="true">🧊</p><h3>Frost Cores</h3><p>Earned by hunting monsters. Daily hits are capped.</p><p><strong>Used for:</strong> upgrading buildings and new research.</p><p><strong>Tip:</strong> Frostbanes give the most cores, so hunt them first.</p></div>
+    <div class="box"><p class="res" aria-hidden="true">❄️</p><h3>Snowflakes</h3><p>Drop mostly from Snow Leopard and Frostbane kills.</p><p><strong>Used for:</strong> the Snowman.</p><p><strong>Tip:</strong> 100 snowflakes = 1 snowball.</p></div>
+  </div>
+  <p class="note">Fuel, Food, Wood, Iron, and Zents are still needed for everything else. Plan how you spend them. Do not rush.</p>
+</section>
+
+<section id="buildings">
+  <div class="head"><span class="ico" aria-hidden="true">🏗️</span><div><h2>Buildings</h2><p>Alliance Centers and your seasonal buildings</p></div></div>
+  <h3>Alliance Centers (AC) — up to 3</h3>
+  <ul>
+    <li>Only the R5 or R4 can place them. They let members place seasonal buildings like the Bio Lab and Greenhouses.</li>
+    <li><strong>AC1</strong> goes in our territory near the hive, right at the start. It is the alliance's first priority, and in Glory Wars it is the one we must protect.</li>
+    <li><strong>AC2 and AC3</strong> go where they help the team on the map. Leadership decides.</li>
+    <li>Leadership can move an AC: tearing down and replacing an AC has no cooldown, and members rebuild their buildings at the same level, with no cost and no cooldown.</li>
+  </ul>
+  <div class="callout red"><strong>Do not tear down your own buildings early.</strong> If you demolish your own seasonal building, you wait <strong>4 hours</strong> to rebuild it.</div>
+
+  <h3>Your seasonal buildings</h3>
+  <p>They go on the world map, inside Alliance Center range, where leadership says. Upgrading them raises virus resistance, Icebloom output, and defense.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th>Building</th><th>Max</th><th>What it does</th></tr></thead>
+    <tbody>
+      <tr><td>Command Post</td><td>1</td><td>Boosts troop attack.</td></tr>
+      <tr><td>Bio Lab</td><td>1</td><td>Boosts virus resistance, so you can beat higher-level monsters. Top priority with the greenhouses.</td></tr>
+      <tr><td>Smart Greenhouse</td><td>Up to 5</td><td>Grows Icebloom. Higher level means more output, and it adds virus resistance. Build every slot.</td></tr>
+      <tr><td>Icy Fort</td><td>1</td><td>Boosts troop defense. Wait until your resistance is up.</td></tr>
+      <tr><td>Icy Arsenal</td><td>Up to 2</td><td>Boosts troop attack. Needs Alliance Center 3. Wait until your resistance is up.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>The higher the greenhouse, the more Icebloom.</strong> Upgrade those greenhouses, and the rest gets easier.</p>
+
+  <h3>At your HQ</h3>
+  <ul>
+    <li><strong>Snowman</strong> — part of Snowman Mania. Gives troop attack and defense boosts. See <a href="#snowman">Snowman Mania</a>.</li>
+    <li><strong>Mastery Hall</strong> — the new talent tree. Earn Mastery XP by beating enemies and capturing tiles. See <a href="#mastery">Mastery</a>.</li>
+  </ul>
+</section>
+
+<section id="mastery">
+  <div class="head"><span class="ico" aria-hidden="true">🌟</span><div><h2>Mastery</h2><p>Support first, Combat later</p></div></div>
+  <ul>
+    <li>Two trees to start: <strong>Combat</strong> and <strong>Support</strong>.</li>
+    <li><strong>Spend on Support first.</strong> It boosts Icebloom output, Frost Core drops, virus resistance, build speed, troop healing, and defense.</li>
+    <li>The last tier of the Support tree gives a <strong>150% troop load boost</strong>.</li>
+    <li><strong>Switch to Combat around Bio Lab level 28.</strong> <span class="test">CHECK IN GAME</span></li>
+    <li>Vault skills, support skill points for rallies, and free reset tickets can change this plan later. Ask leadership before you reset.</li>
+  </ul>
+</section>
+
+<section id="hunting">
+  <div class="head"><span class="ico" aria-hidden="true">🐺</span><div><h2>Hunting and your daily routine</h2><p>Spend fuel only on kills</p></div></div>
+  <div class="grid">
+    <div class="box"><h3>💥 Frostbane</h3><p>Rallies only. Hunt these first for Frost Cores.</p></div>
+    <div class="box"><h3>🐆 Snow Leopard</h3><p>Solo attack, no rallies. Hunt these after Frostbanes, for first-hit rewards and snowflakes.</p></div>
+    <div class="box"><h3>🦍 Yeti</h3><p>Rally target. About 2 a day, and 5 on Sunday. In the first weeks, aim for level 180+ if you can, for more rewards.</p><p class="note"><span class="test">CHECK IN GAME</span></p></div>
+  </div>
+  <h3>Rules for every hit</h3>
+  <ul>
+    <li>Check your virus resistance. Hit the <strong>strongest monster you can actually beat</strong>.</li>
+    <li><strong>Frostbanes first</strong> for Frost Cores. Then Snow Leopards.</li>
+    <li><strong>Daily hit limit:</strong> 30 hits a day in Week 1. From Week 2, 15 hits a day, and each hit is worth double.</li>
+    <li><strong>Never waste fuel on a monster you can't kill.</strong> A failed hit is fuel gone.</li>
+    <li>Monster rewards are limited and shared across these enemies. Leopards you kill early can use up rewards you wanted from Frostbanes.</li>
+    <li>After high-level Yeti rallies, check your hospital and heal troops.</li>
+  </ul>
+  <h3>Daily routine</h3>
+  <ol>
+    <li>Use every monster hit.</li>
+    <li>Join Yeti rallies (about twice a day).</li>
+    <li>Upgrade one building.</li>
+    <li>Collect Icebloom.</li>
+    <li>Claim the Glory Chest. It fills every 8 hours and expires after a day.</li>
+  </ol>
+</section>
+
+<section id="week">
+  <div class="head"><span class="ico" aria-hidden="true">📅</span><div><h2>Weekly events</h2><p>What happens each day</p></div></div>
+  <div class="week">
+    <div><b>Monday</b><span>Frozen Rescue<br>Arctic Ice Pits<br>Glory Wars opponent pick (reset)</span></div>
+    <div><b>Tuesday</b><span>Frozen Rescue<br>Glory Wars</span></div>
+    <div><b>Wednesday</b><span>Frozen Rescue<br>Arctic Ice Pits</span></div>
+    <div><b>Friday</b><span>Arctic Ice Pits</span></div>
+    <div><b>Sunday</b><span>Endless Night (Yetis)</span></div>
+  </div>
+
+  <h3>🐾 Frozen Rescue (Monday–Wednesday)</h3>
+  <ul>
+    <li>Rescue frozen animals on the world map for rewards.</li>
+    <li>Rescue up to <strong>10 animals a day</strong>, Monday to Wednesday. <span class="test">CHECK IN GAME</span></li>
+    <li>Each animal gives different rewards, so pick wisely. Deer are a top source of badges.</li>
+  </ul>
+
+  <h3>🎣 Arctic Ice Pits (Monday / Wednesday / Friday)</h3>
+  <ul>
+    <li>Fight for an Ice Pit, then fish in any pit.</li>
+    <li>The alliance that owns a pit gets <strong>10,000 diamonds</strong> to share with its members.</li>
+    <li>Catch different fish to complete sets for rewards. Trade extra fish with alliance mates.</li>
+    <li>Fishing needs <strong>hooks</strong>. Hooks can be scarce, so spend them wisely.</li>
+    <li>Higher-level pits give better rewards. Expect troop losses in the fight.</li>
+  </ul>
+
+  <h3>🌙 Endless Night (Sunday)</h3>
+  <ul>
+    <li>Starts at reset into Day 7. Huge Yetis spawn, up to <strong>level 350</strong>.</li>
+    <li>Only the rally that <strong>lands the killing blow</strong> gets the rewards. Many rallies will come back beaten.</li>
+    <li>Plan the rally groups so members who lost troops earlier still share in the final kill.</li>
+    <li>Rewards are shared across the state, so always join rallies.</li>
+    <li><strong>Trick:</strong> if a Yeti heads for our hive, start a rally on it and cancel it. It turns the other way.</li>
+    <li>Yetis can also spawn and attack during the week.</li>
+  </ul>
+
+  <h3>👑 State Ruler</h3>
+  <p>A weekly state ranking. Rewards arrive by in-game mail based on your tier.</p>
+</section>
+
+<section id="snowman">
+  <div class="head"><span class="ico" aria-hidden="true">⛄</span><div><h2>Snowman Mania</h2><p>Build him to level 20 and he stays</p></div></div>
+  <ul>
+    <li>Collect snowballs every day and upgrade your Snowman at your HQ. Simple daily tasks give rewards.</li>
+    <li>100 snowflakes = 1 snowball.</li>
+    <li>The Snowman boosts troop <strong>attack and defense</strong>. Guides report up to <strong>+20% ATK and +20% DEF</strong> if you keep up. <span class="test">CHECK IN GAME</span></li>
+    <li>Get him to <strong>level 20</strong> and he stays forever.</li>
+  </ul>
+</section>
+
+<section id="heroes">
+  <div class="head"><span class="ico" aria-hidden="true">🦸</span><div><h2>New Season 2 heroes</h2><p>One new hero for each faction</p></div></div>
+  <div class="grid">
+    <div class="box"><h3>Bella</h3><p>Blood Rose</p></div>
+    <div class="box"><h3>Alma</h3><p>Wings</p></div>
+    <div class="box"><h3>Harleyna</h3><p>Guard of Order</p></div>
+  </div>
+  <ul>
+    <li>They have stronger skills than the Season 1 heroes, and each has an exclusive weapon.</li>
+    <li>They stay with you after the season ends.</li>
+  </ul>
+  <p class="note">Faction reminder: Wings beat Blood Rose, Blood Rose beats Guard of Order, and Guard of Order beats Wings.</p>
+</section>
+
+<section id="glory">
+  <div class="head"><span class="ico" aria-hidden="true">⚔️</span><div><h2>Glory and Glory Wars</h2><p>Our big weekly fight, from Week 3</p></div></div>
+  <h3>Personal glory</h3>
+  <ul>
+    <li>Personal glory caps at <strong>72,200</strong>.</li>
+    <li>Reach <strong>70,000</strong> for the Glory Leader title and <strong>+720 virus resistance</strong>.</li>
+    <li>The R5 assigns the top reward slots, so keep track of your glory.</li>
+  </ul>
+  <h3>Glory Wars (Tuesdays, from Week 3)</h3>
+  <ul>
+    <li>Alliances from 4 servers, grouped together, fight to destroy the other side's Alliance Centers and season buildings.</li>
+    <li><strong>Monday at reset:</strong> an alliance can pick its opponent for <strong>5,000 diamonds</strong>, or wait to be picked.</li>
+    <li><strong>Tuesday battle.</strong> Time slots (game time): <strong>09:00 AT</strong>, <strong>18:00 AT</strong>, or <strong>23:00 AT</strong>.</li>
+    <li>The winner takes <strong>20%</strong> of the loser's season points.</li>
+    <li>Only <strong>1 free teleport</strong>. Troop losses go to the hospital harder than in SvS, so <strong>level your hospitals</strong>.</li>
+    <li><strong>Focus on one target at a time.</strong> Push their Alliance Center, and protect our AC1. If we lose AC1, the war is over.</li>
+    <li>Alliances in the same state can choose to help each other.</li>
+  </ul>
+</section>
+
+<section id="pacing">
+  <div class="head"><span class="ico" aria-hidden="true">⏳</span><div><h2>Season pacing</h2><p>Eight weeks, three phases</p></div></div>
+  <div class="pace">
+    <div><b>Week 1</b>Build the engine. Greenhouses, Bio Lab, Support mastery, Frostbanes.</div>
+    <div><b>Weeks 2–3</b>Grind and arm. Keep resistance climbing and upgrade steadily.</div>
+    <div><b>Week 3 onward</b>We fight. Glory Wars begins. Protect AC1.</div>
+  </div>
+  <h3>Optional purchases</h3>
+  <p>Spending is always your choice. If you do buy, guides suggest:</p>
+  <ul>
+    <li><strong>Season Pass</strong> — more resources, faster progress, more badges.</li>
+    <li><strong>Wartime Investment</strong> — unlocks a fifth Smart Greenhouse and adds virus resistance, plus Icebloom and march-speed boosts.</li>
+  </ul>
+</section>
+
+<section id="avoid">
+  <div class="head"><span class="ico" aria-hidden="true">🚫</span><div><h2>Mistakes to avoid</h2><p>Small slips cost a lot in Week 1</p></div></div>
+  <ul>
+    <li>Building before the R5 or R4 places Alliance Center 1.</li>
+    <li>Rushing combat buildings (Icy Arsenal, Icy Fort) before your resistance is up.</li>
+    <li>Wasting fuel on monsters you can't kill.</li>
+    <li>Letting greenhouses sit full.</li>
+    <li>Leaving the Bio Lab idle.</li>
+    <li>Starting with Snow Leopards instead of Frostbanes.</li>
+    <li>Tearing down your own buildings before a move (4-hour rebuild cooldown).</li>
+    <li>Skipping Sunday's Endless Night.</li>
+    <li>Putting universal shards on Katrina.</li>
+  </ul>
+</section>
+
+<section id="end">
+  <div class="head"><span class="ico" aria-hidden="true">🏁</span><div><h2>End of the season</h2><p>Spend what is left</p></div></div>
+  <ul>
+    <li>Upgrading buildings to level 30 gives rewards in the last days of the season.</li>
+    <li>Extra Icebloom and Frost Cores can be traded in the exchange shops after the season ends.</li>
+    <li>Near the end, the Arctic Duel Store sells its full set for about <strong>9 million Icebloom and 9 million Frost Cores</strong>. Save up if you want it. <span class="test">CHECK IN GAME</span></li>
+  </ul>
+</section>
+
+<section id="checklist">
+  <div class="head"><span class="ico" aria-hidden="true">✅</span><div><h2>Season 2 checklist</h2><p>Saves on this phone only</p></div></div>
+  <p class="note" id="progressText" aria-live="polite">0 of 0 done</p>
+  <div class="meter" aria-hidden="true"><i id="meterBar"></i></div>
+
+  <h3>Before the season</h3>
+  <ul class="check">
+    <li><label><input type="checkbox" data-id="b1"><span>Saved speedups, Food, Wood, Iron, and Zents</span></label></li>
+    <li><label><input type="checkbox" data-id="b2"><span>Have at least 5,000–6,000 fuel ready</span></label></li>
+    <li><label><input type="checkbox" data-id="b3"><span>Know where leadership will place AC1</span></label></li>
+  </ul>
+  <h3>Day 1</h3>
+  <ul class="check">
+    <li><label><input type="checkbox" data-id="d1"><span>Waited for Alliance Center 1</span></label></li>
+    <li><label><input type="checkbox" data-id="d2"><span>Built every Smart Greenhouse slot</span></label></li>
+    <li><label><input type="checkbox" data-id="d3"><span>Alternated greenhouse and Bio Lab upgrades</span></label></li>
+    <li><label><input type="checkbox" data-id="d4"><span>Put Mastery points into Support</span></label></li>
+    <li><label><input type="checkbox" data-id="d5"><span>Rallied the highest Frostbane I can beat</span></label></li>
+  </ul>
+  <h3>Every day</h3>
+  <ul class="check">
+    <li><label><input type="checkbox" data-id="e1"><span>Used every monster hit</span></label></li>
+    <li><label><input type="checkbox" data-id="e2"><span>Joined Yeti rallies</span></label></li>
+    <li><label><input type="checkbox" data-id="e3"><span>Upgraded one building</span></label></li>
+    <li><label><input type="checkbox" data-id="e4"><span>Collected Icebloom before the greenhouse filled</span></label></li>
+    <li><label><input type="checkbox" data-id="e5"><span>Claimed the Glory Chest</span></label></li>
+    <li><label><input type="checkbox" data-id="e6"><span>Upgraded the Snowman</span></label></li>
+  </ul>
+  <h3>Every week</h3>
+  <ul class="check">
+    <li><label><input type="checkbox" data-id="w1"><span>Frozen Rescue (Mon–Wed)</span></label></li>
+    <li><label><input type="checkbox" data-id="w2"><span>Arctic Ice Pits (Mon / Wed / Fri)</span></label></li>
+    <li><label><input type="checkbox" data-id="w3"><span>Glory Wars on Tuesday (from Week 3), AC1 protected</span></label></li>
+    <li><label><input type="checkbox" data-id="w4"><span>Sunday Endless Night rallies</span></label></li>
+  </ul>
+  <button type="button" id="reset">Clear checklist</button>
+  <p><a class="up" href="#top">↑ Back to top</a></p>
+</section>
+
+</main>
+<footer>
+  <p>&lt;VHDU&gt; VampireHunters • Fan-made alliance guide, not an official game site.</p>
+  <p><a href="../index.html">Playbook</a> • <a href="handbook.html">Hunter's Handbook</a></p>
+  <p>Last updated: Dec 24, 2026</p>
+</footer>
+<script>
+(function(){
+  var KEY="vhdu-s2-checks-v1",saved={},boxes=document.querySelectorAll(".check input");
+  try{var d=JSON.parse(localStorage.getItem(KEY)||"{}");if(d&&typeof d==="object")saved=d;}catch(e){}
+  function progress(){
+    var n=0;boxes.forEach(function(b){if(b.checked)n++;});
+    var t=document.getElementById("progressText"),bar=document.getElementById("meterBar");
+    if(t)t.textContent=n+" of "+boxes.length+" done";
+    if(bar)bar.style.width=(boxes.length?Math.round(100*n/boxes.length):0)+"%";
+  }
+  boxes.forEach(function(b){
+    b.checked=!!saved[b.dataset.id];
+    b.addEventListener("change",function(){saved[b.dataset.id]=b.checked;try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}progress();});
+  });
+  var r=document.getElementById("reset");
+  if(r)r.addEventListener("click",function(){boxes.forEach(function(b){b.checked=false;});saved={};try{localStorage.removeItem(KEY);}catch(e){}progress();});
+  progress();
+
+  // Snowfall: light, paused when the tab is hidden, skipped for reduced motion.
+  var c=document.getElementById("snow");
+  var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(!c||reduce||!c.getContext)return;
+  var ctx=c.getContext("2d"),flakes=[],W=0,H=0,raf=0;
+  function size(){var dpr=Math.min(window.devicePixelRatio||1,2);W=window.innerWidth;H=window.innerHeight;c.width=W*dpr;c.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);}
+  function make(){var n=Math.max(28,Math.min(70,Math.round(W/9)));flakes=[];for(var i=0;i<n;i++){flakes.push({x:Math.random()*W,y:Math.random()*H,r:.8+Math.random()*2.2,s:.35+Math.random()*.9,d:Math.random()*6.28,o:.35+Math.random()*.5});}}
+  function step(){
+    ctx.clearRect(0,0,W,H);
+    for(var i=0;i<flakes.length;i++){var f=flakes[i];f.y+=f.s;f.d+=.01;f.x+=Math.sin(f.d)*.35;
+      if(f.y>H+4){f.y=-4;f.x=Math.random()*W;} if(f.x>W+4)f.x=-4; if(f.x<-4)f.x=W+4;
+      ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,6.2832);ctx.fillStyle="rgba(225,242,255,"+f.o+")";ctx.fill();}
+    raf=requestAnimationFrame(step);
+  }
+  size();make();step();
+  var t;window.addEventListener("resize",function(){clearTimeout(t);t=setTimeout(function(){size();make();},150);});
+  document.addEventListener("visibilitychange",function(){if(document.hidden){cancelAnimationFrame(raf);raf=0;}else if(!raf){step();}});
+})();
+</script>
+</body>
+</html>
