@@ -45,6 +45,15 @@ button{min-height:44px;padding:.4rem .9rem;border-radius:.5rem;border:1px solid 
 .up{display:inline-flex;align-items:center;min-height:44px;font-size:.9rem}
 footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem 2.5rem;border-top:1px solid var(--line)}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+  /* Apocalypse server time clock (UTC-2, fixed) */
+  .server-clock{display:inline-flex;flex-direction:column;align-items:flex-start;gap:.05rem;margin:.85rem 0 0;padding:.45rem .9rem .5rem;
+    background:#150e13d9;border:1px solid #916747;border-radius:.65rem;line-height:1.25;max-width:100%}
+  .server-clock .sc-label{font:700 .7rem/1.3 ui-monospace,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+  .server-clock .sc-time{font:700 1.45rem/1.15 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--text)}
+  .server-clock .sc-central{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
+  .server-clock noscript{font-size:.78rem;color:var(--muted)}
+  header .server-clock{align-items:center;text-align:center}
 </style>
 </head>
 <body>
@@ -73,6 +82,12 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem
 <p class="eyebrow">VHDU VampireHunters • State 788</p>
 <h1>Hunter's Handbook</h1>
 <p>Short guides to help every hunter grow. Fair play only.</p>
+<div class="server-clock" role="timer" aria-label="Last Z Apocalypse server time">
+  <span class="sc-label">Server Time</span>
+  <span class="sc-time" data-server-time>--:--:--</span>
+  <span class="sc-central" data-central-time></span>
+  <noscript>Apocalypse Time is Central + 4 hours (winter).</noscript>
+</div>
 </header>
 <nav aria-label="Handbook chapters"><a class="home" href="../index.html">← Playbook</a><a href="#top">Chapters</a><a href="#daily">Daily</a><a href="#start">Start Strong</a><a href="#week">Weekly Rhythm</a><a href="#bounty">Bounty Missions</a><a href="#refugees">Refugees</a><a href="#heroes">Heroes and Vehicle</a><a href="#plugins">Vehicle Parts</a><a href="#badges">Badges</a><a href="#decor">Decorations</a><a href="#moves">Move and Escape</a><a href="#events">Events Not to Miss</a><a href="#mindset">Hunter Mindset</a></nav>
 <main>
@@ -102,7 +117,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem
 <p>More guides: <a href="https://michaelwild.com/lastz/" target="_blank" rel="noopener noreferrer">MichaelWild’s fan-made field guide</a> (not an official game site).</p>
 </section>
 </main>
-<footer><p>&lt;VHDU&gt; VampireHunters • Fan-made alliance guide, not an official game site.</p><p>Last updated: Nov 29, 2026</p></footer>
+<footer><p>&lt;VHDU&gt; VampireHunters • Fan-made alliance guide, not an official game site.</p><p>Last updated: Dec 27, 2026</p></footer>
 <script>
 (function(){
   var KEY="vhdu-handbook-v1",saved={},boxes=document.querySelectorAll(".check input");
@@ -114,6 +129,31 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem
   document.getElementById("reset").addEventListener("click",function(){
     boxes.forEach(function(b){b.checked=false;});saved={};try{localStorage.removeItem(KEY);}catch(e){}
   });
+})();
+</script>
+<script>
+/* Live Apocalypse server time: fixed UTC-2, never the visitor's local zone. */
+(function(){
+  var clocks=document.querySelectorAll(".server-clock");
+  if(!clocks.length)return;
+  var central=null;
+  try{central=new Intl.DateTimeFormat("en-US",{timeZone:"America/Chicago",hour:"numeric",minute:"2-digit",hour12:true});}catch(e){}
+  function pad(n){return (n<10?"0":"")+n;}
+  function tick(){
+    var now=Date.now();
+    var at=new Date(now-2*60*60*1000); /* Apocalypse Time = UTC-2 */
+    var t=pad(at.getUTCHours())+":"+pad(at.getUTCMinutes())+":"+pad(at.getUTCSeconds());
+    var c=central?central.format(new Date(now))+" Central":"";
+    for(var i=0;i<clocks.length;i++){
+      var a=clocks[i].querySelector("[data-server-time]"),b=clocks[i].querySelector("[data-central-time]");
+      if(a&&a.textContent!==t)a.textContent=t;
+      if(b&&b.textContent!==c)b.textContent=c;
+    }
+  }
+  /* Re-align to each whole second so the display never lags behind. */
+  function loop(){ tick(); setTimeout(loop, 1000 - (Date.now() % 1000) + 15); }
+  loop();
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)tick();});
 })();
 </script>
 </body>
