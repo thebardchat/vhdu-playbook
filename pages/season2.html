@@ -58,6 +58,12 @@ h1.tag span{display:block}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:.66rem 1rem;border-radius:.55rem;background:linear-gradient(180deg,#c9efff,#7fc4f2);color:#07182a;text-decoration:none;font-weight:800;border:1px solid transparent;font-size:.98rem;box-shadow:0 0 18px #6cc4ff44}
 .btn.alt{background:transparent;border-color:var(--accent);color:var(--accent);box-shadow:none}
 .btn.gold{background:transparent;border-color:#916747;color:var(--gold);box-shadow:none}
+.saloon-join{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;margin-top:.7rem}
+.saloon-join .discord-btn{gap:.5rem;background:linear-gradient(180deg,#6d74f0,#4752c4);color:#fff;border-color:#aeb4ff;box-shadow:0 0 14px #5865f255}
+.saloon-join .discord-btn:hover{background:linear-gradient(180deg,#7d84f5,#525cd0)}
+.saloon-join .dc-ico{width:1.25rem;height:1.25rem;flex:none}
+.saloon-join-note{color:var(--muted);font-size:.88rem;text-shadow:0 1px 3px #000}
+@media(max-width:30rem){.saloon-join{flex-direction:column;align-items:stretch}.saloon-join .discord-btn{width:100%}.saloon-join-note{text-align:center}}
 @media(min-width:48rem){
   .hero{min-height:40rem;align-items:center}
   .hero-yeti{right:2%;height:100%;top:0}
@@ -177,6 +183,10 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem
       <a class="btn alt" href="#checklist">My checklist</a>
       <a class="btn gold" href="#video">Winter Is Coming video</a>
     </div>
+    <div class="saloon-join">
+        <a class="btn discord-btn" href="https://discord.gg/xt7Mxvzs3h" target="_blank" rel="noopener noreferrer"><svg class="dc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.3 5.4A17 17 0 0 0 15.1 4l-.5 1a15.6 15.6 0 0 0-5.2 0l-.5-1a17 17 0 0 0-4.2 1.4A17.6 17.6 0 0 0 1.6 17.3a17.2 17.2 0 0 0 5.2 2.6l1.1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12.3 12.3 0 0 0 10.8 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.7a17.2 17.2 0 0 0 5.2-2.6 17.5 17.5 0 0 0-3.1-11.9zM8.5 14.8c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Join the Saloon</a>
+        <span class="saloon-join-note">Members only, an officer approves you</span>
+      </div>
   </div>
 </header>
 

@@ -132,6 +132,12 @@
   .hero .tag{margin:.5rem 0;color:var(--gold);border-color:#916747}
   .actions{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:1rem}
   .actions .btn{margin:0}
+  .saloon-join{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .75rem;margin-top:.7rem}
+  .saloon-join .discord-btn{margin:0;gap:.5rem;background:linear-gradient(180deg,#6d74f0,#4752c4);color:#fff;border-color:#aeb4ff;box-shadow:0 0 14px #5865f255}
+  .saloon-join .discord-btn:hover{background:linear-gradient(180deg,#7d84f5,#525cd0)}
+  .saloon-join .dc-ico{width:1.25rem;height:1.25rem;flex:none}
+  .saloon-join-note{color:var(--muted);font-size:.88rem}
+  @media(max-width:27rem){.saloon-join{flex-direction:column;align-items:stretch}.saloon-join .discord-btn{width:100%}.saloon-join-note{text-align:center}}
   main{max-width:74rem}
   #rule{border-left:4px solid var(--accent);background:linear-gradient(110deg,#382032,var(--card) 70%)}
   .guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.8rem;margin-top:1rem}
@@ -410,6 +416,10 @@
       <p class="lede">The alliance playbook for scouting, rallying and getting ready for the next event.</p>
       <p><span class="tag">VHDU join rule: HQ Level 20+</span></p>
       <div class="actions"><a class="btn" href="#season-two">Get ready for Season 2</a><a class="btn alt" href="#mail-brief">Get alliance mail</a></div>
+      <div class="saloon-join">
+        <a class="btn discord-btn" href="https://discord.gg/xt7Mxvzs3h" target="_blank" rel="noopener noreferrer"><svg class="dc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.3 5.4A17 17 0 0 0 15.1 4l-.5 1a15.6 15.6 0 0 0-5.2 0l-.5-1a17 17 0 0 0-4.2 1.4A17.6 17.6 0 0 0 1.6 17.3a17.2 17.2 0 0 0 5.2 2.6l1.1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12.3 12.3 0 0 0 10.8 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.7a17.2 17.2 0 0 0 5.2-2.6 17.5 17.5 0 0 0-3.1-11.9zM8.5 14.8c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Join the Saloon</a>
+        <span class="saloon-join-note">Members only, an officer approves you</span>
+      </div>
     </div>
     <div class="briefing" aria-labelledby="brief-heading">
   <p class="eyebrow">Attack Day at a glance</p>
