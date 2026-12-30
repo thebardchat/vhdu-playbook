@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>VHDU VampireHunters — Alliance Playbook</title>
-<meta name="description" content="Playbook, checklists, and rules for the VHDU VampireHunters alliance in Last Z: Survival Shooter (State 788). Watch VHDU Saloon Server 788: https://thebardchat.github.io/vhdu-playbook/#saloon-server-788">
+<title>VHDU VampireHunters — Alliance Playbook • Season 2: Everfrost Era</title>
+<meta name="description" content="Season 2: Everfrost Era is live. Playbook, checklists, and rules for the VHDU VampireHunters alliance in Last Z: Survival Shooter (State 788), plus the VHDU YouTube channel and the VHDU Saloon Discord.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="VHDU VampireHunters Alliance Playbook">
-<meta property="og:description" content="Playbook, checklists, and rules for the VHDU VampireHunters alliance in Last Z: Survival Shooter (State 788). Watch VHDU Saloon Server 788: https://thebardchat.github.io/vhdu-playbook/#saloon-server-788">
+<meta property="og:description" content="Season 2: Everfrost Era is live. Playbook, checklists, and rules for the VHDU VampireHunters alliance in Last Z: Survival Shooter (State 788), plus the VHDU YouTube channel and the VHDU Saloon Discord.">
 <meta property="og:url" content="https://thebardchat.github.io/vhdu-playbook/">
 <meta property="og:image" content="https://thebardchat.github.io/vhdu-playbook/assets/vhdu-saloon-server-788.jpg?v=1">
 <meta property="og:image:width" content="1280">
@@ -355,6 +355,37 @@
   .server-clock .sc-time{font:700 1.45rem/1.15 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.04em;color:var(--text)}
   .server-clock .sc-central{font-size:.78rem;color:var(--muted);font-variant-numeric:tabular-nums}
   .server-clock noscript{font-size:.78rem;color:var(--muted)}
+
+  /* Time-limited Last Z YouTube event notice */
+  .yt-notice{position:relative;margin:1rem auto;max-width:64rem;padding:1rem 3rem 1rem 1.1rem;border:1px solid #916747;border-left:4px solid var(--gold);border-radius:.8rem;background:linear-gradient(160deg,#2a1a14,#1a1218)}
+  .yt-notice h2{margin:.1rem 0 .3rem;font-size:1.25rem;color:var(--gold)}
+  .yt-notice p{margin:.4rem 0}
+  .yt-notice ul{margin:.3rem 0 .5rem;padding-left:1.3rem}
+  .notice-kicker{margin:0;color:var(--gold);font:700 .72rem/1.3 ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase}
+  .notice-close{cursor:pointer;border:1px solid #916747;background:#150e13;color:var(--text);position:absolute;top:.5rem;right:.5rem;min-width:44px;min-height:44px;padding:0;border-radius:.5rem;font-size:1.1rem;line-height:1}
+  .notice-links{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem}
+  .yt-notice.is-expired{opacity:.85;border-left-color:#8a8a8a}
+  .yt-notice.is-expired [data-notice-state]{font-weight:700}
+  .shot-row{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));margin:.8rem 0}
+  .shot{margin:0;text-align:center}
+  .shot img{display:block;width:100%;max-width:22rem;height:auto;margin:0 auto;border:1px solid #4d6a90;border-radius:.65rem}
+  .shot figcaption{margin-top:.35rem;font-size:.86rem;opacity:.85}
+  .yt-grid{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));margin:.9rem 0}
+  .yt-card{margin:0;min-width:0}
+  .yt-frame{position:relative;aspect-ratio:16/9;background:#000;border:1px solid #4d6a90;border-radius:.65rem;overflow:hidden}
+  .yt-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .yt-card figcaption{margin-top:.35rem;font-size:.92rem;font-weight:650}
+  .yt-ico{width:1.25rem;height:1.25rem;flex:none}
+  .yt-btn{gap:.5rem;background:linear-gradient(180deg,#ff4d5e,#c4162a)!important;color:#fff!important;border-color:#ffe9a8!important}
+  .social-links{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;margin:.6rem 0}
+  .social-links a{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.3rem .85rem;border:1px solid #916747;border-radius:.55rem;text-decoration:none;font-weight:700}
+  .social-links .dc-ico,.social-links .yt-ico{width:1.15rem;height:1.15rem}
+  .yt-notice{margin:1rem max(1rem,calc((100% - 74rem)/2))}
+  main .yt-notice{margin-left:0;margin-right:0}
+  .yt-frame.yt-short{background:#000}
+  .yt-frame.yt-short a{position:absolute;inset:0;display:block}
+  .yt-frame.yt-short img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+  .yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:3.4rem;height:2.4rem;border-radius:.7rem;background:#ff0033dd;color:#fff;font-size:1.2rem;padding-left:.15rem;box-shadow:0 2px 10px #000a}
 </style>
 </head>
 <body>
@@ -418,7 +449,7 @@
       <div class="wordmark-rule" aria-hidden="true"><svg viewBox="-44 -22 88 48"><use href="#bat"/></svg></div>
       <p class="lede">The alliance playbook for scouting, rallying and getting ready for the next event.</p>
       <p><span class="tag">VHDU join rule: HQ Level 20+</span></p>
-      <div class="actions"><a class="btn" href="#season-two">Get ready for Season 2</a><a class="btn alt" href="#mail-brief">Get alliance mail</a></div>
+      <div class="actions"><a class="btn" href="pages/season2.html">❄️ Season 2: Everfrost Era — Live now</a><a class="btn alt" href="#mail-brief">Get alliance mail</a></div>
       <div class="saloon-join">
         <a class="btn discord-btn" href="https://discord.gg/xt7Mxvzs3h" target="_blank" rel="noopener noreferrer"><svg class="dc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.3 5.4A17 17 0 0 0 15.1 4l-.5 1a15.6 15.6 0 0 0-5.2 0l-.5-1a17 17 0 0 0-4.2 1.4A17.6 17.6 0 0 0 1.6 17.3a17.2 17.2 0 0 0 5.2 2.6l1.1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12.3 12.3 0 0 0 10.8 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.7a17.2 17.2 0 0 0 5.2-2.6 17.5 17.5 0 0 0-3.1-11.9zM8.5 14.8c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Join the Saloon</a>
         <span class="saloon-join-note">Members only, an officer approves you</span>
@@ -449,8 +480,9 @@
   <a href="#farming-rules">Farming Rules</a>
   <a href="#new-player">Start</a>
   <a href="#field-guide">Field Guide</a>
-  <a class="fast-link s2-frost-tab" href="pages/season2.html">❄️ Season 2: Frost Era</a>
-  <a class="fast-link" href="#season-two">Season 2</a>
+  <a class="fast-link s2-frost-tab" href="pages/season2.html">❄️ Season 2: Everfrost Era</a>
+  <a class="fast-link" href="#watch">▶ Watch</a>
+  <a class="fast-link" href="#join-saloon">💬 Discord</a>
   <a href="#event-desk">Event Desk</a>
   <a href="#job">Our Job</a>
   <a class="fast-link" href="#attack">Attack Day</a>
@@ -481,6 +513,25 @@
 <div class="sres" id="sres" hidden aria-live="polite"></div>
 <div class="sbar" id="sbar" role="search"><form id="sform" autocomplete="off"><input id="sq" type="search" placeholder="Search the playbook…" aria-label="Search the playbook" enterkeyhint="search" maxlength="60"><button type="submit">Search</button></form></div>
 <main id="main" tabindex="-1">
+
+<aside class="yt-notice" id="yt-countdown" aria-labelledby="yt-countdown-h">
+  <button type="button" class="notice-close" aria-label="Dismiss this notice">✕</button>
+  <p class="notice-kicker">Time-limited • Official Last Z event</p>
+  <h2 id="yt-countdown-h" data-notice-title>Last Z YouTube 2026 Final Countdown</h2>
+  <p data-notice-state><strong>Deadline: Jan 1, 2027, 00:00 Apocalypse Time</strong> (Dec 31, 2026, 8:00 PM Central).</p>
+  <p>Subscribe and comment on the Last Z YouTube video with your <strong>3 most memorable Last Z moments of 2026</strong> plus your <strong>UID</strong>. One entry per UID.</p>
+  <ul>
+    <li>20,270 comments → 27 winners get <strong>2,027 Gold Bars</strong> each.</li>
+    <li>207,000 comments → 270 winners get <strong>10,000 Gold Bars</strong> each.</li>
+  </ul>
+  <p class="notice-links"><a class="btn" href="https://www.youtube.com/watch?v=bRDbvTJ5lMM" target="_blank" rel="noopener noreferrer">Open the countdown video</a> <a href="https://www.youtube.com/@OfficialLastZSurvivalShooter" target="_blank" rel="noopener noreferrer">Official Last Z YouTube channel</a></p>
+  <details><summary>See the event post and in-game mail</summary>
+    <div class="shot-row">
+      <figure class="shot"><img src="assets/lastz-youtube-2026-countdown-event.webp" width="555" height="1200" loading="lazy" decoding="async" alt="Last Z YouTube post for the YouTube 2026 Final Countdown: subscribe and comment with your 3 most memorable Last Z moments of 2026 and your UID, deadline 1st Jan 2027 00:00 Apocalypse Time, with the Gold Bar winner tiers."><figcaption>The official event post.</figcaption></figure>
+      <figure class="shot"><img src="assets/lastz-youtube-wrapup-mail.webp" width="555" height="1200" loading="lazy" decoding="async" alt="In-game mail titled Take Part in our 2026 YouTube Wrap-Up Event, with 100 diamonds claimed."><figcaption>In-game mail for the Wrap-Up Event, with 100 diamonds.</figcaption></figure>
+    </div>
+  </details>
+</aside>
 
 <section id="saloon-server-788">
   <div class="section-head">
@@ -619,7 +670,20 @@ If a friendly base is under attack, share the location and ETA in alliance chat.
 </section>
 
 <section id="season-two">
-  <div class="section-head"><svg class="h-icon" aria-hidden="true"><use href="#i-star"/></svg><div><p class="eyebrow">State 788 season prep</p><h2>Season 2 Launch Kit</h2></div></div>
+  <div class="section-head"><svg class="h-icon" aria-hidden="true"><use href="#i-star"/></svg><div><p class="eyebrow">State 788 • Season 2 is live</p><h2>Season 2: Everfrost Era — Live Now</h2></div></div>
+  <p class="rule"><strong>Winter is here.</strong> Season 2: Everfrost Era is live now on State 788.</p>
+  <p>Our Season 2 group is four states: <strong>#785</strong>, <strong>#788</strong> (us), <strong>#789</strong> and <strong>#791</strong>. Alliances compete against rival alliances from different states and get to explore various states.</p>
+  <div class="guide-grid">
+    <article><svg class="c-icon" aria-hidden="true"><use href="#i-box"/></svg><span class="step" aria-hidden="true">01</span><h3>Alliance Centers first</h3><p>Alliance Centers are essential for placing season buildings, so build them first. Only the Alliance Leader (R5) and R4s can place them.</p></article>
+    <article><svg class="c-icon" aria-hidden="true"><use href="#i-sword"/></svg><span class="step" aria-hidden="true">02</span><h3>Defeat creeps</h3><p>Beat world creeps to earn season resources. Creeps carry viruses, so raise virus resistance with the Bio Lab.</p></article>
+    <article><svg class="c-icon" aria-hidden="true"><use href="#i-star"/></svg><span class="step" aria-hidden="true">03</span><h3>Hero Battlefield</h3><p>Three battlefields: Wings of Dawn, Guard of Order and Blood Rose. They reset every Tuesday, Thursday and Sunday.</p></article>
+  </div>
+  <a class="s2-frost-card" href="pages/season2.html">
+    <img src="assets/s2-yeti.webp" width="1100" height="1650" loading="lazy" decoding="async" alt="Frost yeti with ice crystals and glowing red eyes.">
+    <span class="s2-frost-text"><span class="s2-frost-kicker">Season 2: Everfrost Era Guide • Live now</span><span class="s2-frost-tag">Winter Is Coming</span><span class="s2-frost-sub">Grouping, Alliance Centers, creeps, Hero Battlefield, Day 1 plan, resources, buildings, hunting, weekly events, and your checklist →</span></span>
+  </a>
+  <details id="season-two-launch-archive"><summary>Archive: Season 2 launch kit (before the season opened)</summary>
+  <div class="section-head" hidden><svg class="h-icon" aria-hidden="true"><use href="#i-star"/></svg><div><p class="eyebrow">State 788 season prep</p><h2>Season 2 Launch Kit</h2></div></div>
   <figure class="poster"><img src="assets/poster-ready.jpg" width="560" height="996" loading="lazy" alt="Poster: Are you ready? Enlist today. Vampire Hunters."></figure>
   <p class="rule">Season 2 starts at <strong>00:00 Apocalypse Time</strong> (in-game reset).</p>
   <p>Open your in-game season panel for the launch countdown, map theme, and first objective. The season number alone does not tell you which map, resources, or unlocks your state will get.</p>
@@ -630,10 +694,49 @@ If a friendly base is under attack, share the location and ETA in alliance chat.
   </div>
   <a class="s2-frost-card" href="pages/season2.html">
     <img src="assets/s2-yeti.webp" width="1100" height="1650" loading="lazy" decoding="async" alt="Frost yeti with ice crystals and glowing red eyes.">
-    <span class="s2-frost-text"><span class="s2-frost-kicker">Season 2 — Frost Era Guide</span><span class="s2-frost-tag">Winter Is Coming</span><span class="s2-frost-sub">Day 1 plan, resources, buildings, mastery, hunting, weekly events, and your checklist →</span></span>
+    <span class="s2-frost-text"><span class="s2-frost-kicker">Archive • Season 2 guide</span><span class="s2-frost-tag">Winter Is Coming</span><span class="s2-frost-sub">Day 1 plan, resources, buildings, mastery, hunting, weekly events, and your checklist →</span></span>
   </a>
   <details><summary>If your map matches the desert guide</summary><p><span class="test">VERIFY IN GAME</span> If the season panel shows desert resource plots, check the specific plot’s resource and resistance requirement before marching. Look at the next building’s cost and capture what it needs instead of following a fixed resource ratio. If your panel shows an ice theme or uses different names, follow that tutorial instead.</p></details>
   <details><summary>Season launch message for alliance chat</summary><p>SEASON 2 | Starts at 00:00 Apocalypse Time (in-game reset). Check your in-game season panel for the countdown and map theme. Hold optional spending and marches until the first objective is clear. Post your first blocker in alliance chat with the wording from the game. Follow the caller for shared targets.</p></details>
+  </details>
+</section>
+
+<section id="watch">
+  <div class="section-head"><svg class="h-icon" aria-hidden="true"><use href="#i-star"/></svg><div><p class="eyebrow">VHDU on YouTube</p><h2>Watch VHDU</h2></div></div>
+  <p>Our YouTube channel is <a href="https://www.youtube.com/@thebardchat" target="_blank" rel="noopener noreferrer"><strong>@thebardchat</strong></a>: VHDU music videos, Season 2 clips and Last Z tips. Subscribe so you see new uploads. A VHDU music video trailer is coming soon.</p>
+  <p><a class="btn yt-btn" href="https://www.youtube.com/@thebardchat?sub_confirmation=1" target="_blank" rel="noopener noreferrer"><svg class="yt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.3V8.7l6 3.3z"/></svg>Subscribe on YouTube</a></p>
+  <div class="yt-grid">
+    <figure class="yt-card"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/5zelZwJP-V0" title="Winter Is Coming" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://www.youtube.com/watch?v=5zelZwJP-V0" target="_blank" rel="noopener noreferrer">Winter Is Coming</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/vO2un_OL78o" title="VHDU — Iron Against the Ice (Official Music Video)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://www.youtube.com/watch?v=vO2un_OL78o" target="_blank" rel="noopener noreferrer">VHDU — Iron Against the Ice (Official Music Video)</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/JbF3QpROPKE" title="VHDU Welcomes 3 New Heroes: Harleyna, Alma &amp; Bella | Last Z Season 2 Everfrost" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://www.youtube.com/watch?v=JbF3QpROPKE" target="_blank" rel="noopener noreferrer">VHDU Welcomes 3 New Heroes: Harleyna, Alma &amp; Bella | Last Z Season 2 Everfrost</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame yt-short"><a href="https://www.youtube.com/shorts/mpkg2CEIqX0" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: Good Morning ☀️ and welcome to Season 2"><img src="assets/yt-mpkg2CEIqX0.webp" width="540" height="960" loading="lazy" decoding="async" alt="Thumbnail for the YouTube Short: Good Morning ☀️ and welcome to Season 2"><span class="yt-play" aria-hidden="true">▶</span></a></div><figcaption><a href="https://www.youtube.com/watch?v=mpkg2CEIqX0" target="_blank" rel="noopener noreferrer">Good Morning ☀️ and welcome to Season 2</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame yt-short"><a href="https://www.youtube.com/shorts/2JwnQvhWvHc" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: Frost era #frost #vhdu #server788"><img src="assets/yt-2JwnQvhWvHc.webp" width="540" height="960" loading="lazy" decoding="async" alt="Thumbnail for the YouTube Short: Frost era #frost #vhdu #server788"><span class="yt-play" aria-hidden="true">▶</span></a></div><figcaption><a href="https://www.youtube.com/watch?v=2JwnQvhWvHc" target="_blank" rel="noopener noreferrer">Frost era #frost #vhdu #server788</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/HBdmfTVL4r8" title="New season #vhdu #server788 #coachshane" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://www.youtube.com/watch?v=HBdmfTVL4r8" target="_blank" rel="noopener noreferrer">New season #vhdu #server788 #coachshane</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/6_gRoTAJPl8" title="Snowball #vhdu #server788" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://www.youtube.com/watch?v=6_gRoTAJPl8" target="_blank" rel="noopener noreferrer">Snowball #vhdu #server788</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/SsXoOi7uhfA" title="VHDU SALOON #vhdu #vhdusaloon #server788" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://www.youtube.com/watch?v=SsXoOi7uhfA" target="_blank" rel="noopener noreferrer">VHDU SALOON #vhdu #vhdusaloon #server788</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame yt-short"><a href="https://www.youtube.com/shorts/bP79RvI8HOg" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: Server 788 Join VHDU Alliance Vampire Hunters"><img src="assets/yt-bP79RvI8HOg.webp" width="540" height="960" loading="lazy" decoding="async" alt="Thumbnail for the YouTube Short: Server 788 Join VHDU Alliance Vampire Hunters"><span class="yt-play" aria-hidden="true">▶</span></a></div><figcaption><a href="https://www.youtube.com/watch?v=bP79RvI8HOg" target="_blank" rel="noopener noreferrer">Server 788 Join VHDU Alliance Vampire Hunters</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/f2eK_P8s2IY" title="VHDU VampireHunters | Last Z: Survival Shooter" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://www.youtube.com/watch?v=f2eK_P8s2IY" target="_blank" rel="noopener noreferrer">VHDU VampireHunters | Last Z: Survival Shooter</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame yt-short"><a href="https://www.youtube.com/shorts/rOeSx9eG-xw" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: Zombie Siege: do not chase Choppers"><img src="assets/yt-rOeSx9eG-xw.webp" width="540" height="960" loading="lazy" decoding="async" alt="Thumbnail for the YouTube Short: Zombie Siege: do not chase Choppers"><span class="yt-play" aria-hidden="true">▶</span></a></div><figcaption><a href="https://www.youtube.com/watch?v=rOeSx9eG-xw" target="_blank" rel="noopener noreferrer">Zombie Siege: do not chase Choppers</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame yt-short"><a href="https://www.youtube.com/shorts/beMapIzFBi4" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: Auto Heal with your Alliance help"><img src="assets/yt-beMapIzFBi4.webp" width="540" height="960" loading="lazy" decoding="async" alt="Thumbnail for the YouTube Short: Auto Heal with your Alliance help"><span class="yt-play" aria-hidden="true">▶</span></a></div><figcaption><a href="https://www.youtube.com/watch?v=beMapIzFBi4" target="_blank" rel="noopener noreferrer">Auto Heal with your Alliance help</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame yt-short"><a href="https://www.youtube.com/shorts/ncTpxfj3ywA" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube: Why do you attack and go back into your HQ?"><img src="assets/yt-ncTpxfj3ywA.webp" width="540" height="960" loading="lazy" decoding="async" alt="Thumbnail for the YouTube Short: Why do you attack and go back into your HQ?"><span class="yt-play" aria-hidden="true">▶</span></a></div><figcaption><a href="https://www.youtube.com/watch?v=ncTpxfj3ywA" target="_blank" rel="noopener noreferrer">Why do you attack and go back into your HQ?</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/9aVe5HYG2SM" title="There’s a right time to do everything" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://www.youtube.com/watch?v=9aVe5HYG2SM" target="_blank" rel="noopener noreferrer">There’s a right time to do everything</a></figcaption></figure>
+    <figure class="yt-card"><div class="yt-frame"><iframe src="https://www.youtube-nocookie.com/embed/8B5tJt8_68s" title="There’s a right time to do everything (second upload)" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div><figcaption><a href="https://www.youtube.com/watch?v=8B5tJt8_68s" target="_blank" rel="noopener noreferrer">There’s a right time to do everything (second upload)</a></figcaption></figure>
+  </div>
+</section>
+
+<section id="join-saloon">
+  <div class="section-head"><svg class="h-icon" aria-hidden="true"><use href="#i-users"/></svg><div><p class="eyebrow">VHDU Saloon • Server 788 Member Only</p><h2>Join the Saloon</h2></div></div>
+  <p>The VHDU Saloon is our Discord server. Come hang out, see new videos and keep up with the season.</p>
+  <ul>
+    <li><strong>New members are approved on join</strong> by an officer.</li>
+    <li><strong>VHDU members</strong> get their roles from the join question.</li>
+    <li><strong>Members of other alliances</strong> get guest access.</li>
+    <li><strong>YouTube viewers and allies not on Server 788</strong> get the VHDU Ally role and the 📺 VHDU Content area, with #vhdu-videos (new uploads post there automatically) and #ally-chat.</li>
+  </ul>
+  <div class="saloon-join">
+    <a class="btn discord-btn" href="https://discord.gg/xt7Mxvzs3h" target="_blank" rel="noopener noreferrer"><svg class="dc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.3 5.4A17 17 0 0 0 15.1 4l-.5 1a15.6 15.6 0 0 0-5.2 0l-.5-1a17 17 0 0 0-4.2 1.4A17.6 17.6 0 0 0 1.6 17.3a17.2 17.2 0 0 0 5.2 2.6l1.1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12.3 12.3 0 0 0 10.8 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.7a17.2 17.2 0 0 0 5.2-2.6 17.5 17.5 0 0 0-3.1-11.9zM8.5 14.8c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Join the Saloon</a>
+    <span class="saloon-join-note">discord.gg/xt7Mxvzs3h • an officer approves you</span>
+  </div>
 </section>
 
 <section id="event-desk">
@@ -1004,8 +1107,12 @@ We are stronger when we work together.</textarea>
 
 <footer>
   <p>&lt;VHDU&gt; VampireHunters • State 788 • This is a fan-made alliance guide, not an official game site.</p>
-  <p>More guides: <a href="pages/handbook.html">Hunter’s Handbook</a> • <a href="https://michaelwild.com/lastz/" target="_blank" rel="noopener noreferrer">MichaelWild’s fan-made field guide</a></p>
-  <p>Last updated: <span id="updated">Dec 29, 2026</span></p>
+  <p>More guides: <a href="pages/handbook.html">Hunter’s Handbook</a> • <a href="pages/season2.html">Season 2: Everfrost Era</a> • <a href="https://michaelwild.com/lastz/" target="_blank" rel="noopener noreferrer">MichaelWild’s fan-made field guide</a></p>
+  <div class="social-links">
+    <a href="https://discord.gg/xt7Mxvzs3h" target="_blank" rel="noopener noreferrer"><svg class="dc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.3 5.4A17 17 0 0 0 15.1 4l-.5 1a15.6 15.6 0 0 0-5.2 0l-.5-1a17 17 0 0 0-4.2 1.4A17.6 17.6 0 0 0 1.6 17.3a17.2 17.2 0 0 0 5.2 2.6l1.1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12.3 12.3 0 0 0 10.8 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.7a17.2 17.2 0 0 0 5.2-2.6 17.5 17.5 0 0 0-3.1-11.9zM8.5 14.8c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Discord: VHDU Saloon</a>
+    <a href="https://www.youtube.com/@thebardchat" target="_blank" rel="noopener noreferrer"><svg class="yt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.3V8.7l6 3.3z"/></svg>YouTube: @thebardchat</a>
+  </div>
+  <p>Last updated: <span id="updated">Dec 30, 2026</span></p>
 </footer>
 
 <script>
@@ -1311,6 +1418,24 @@ We are stronger when we work together.</textarea>
   function loop(){ tick(); setTimeout(loop, 1000 - (Date.now() % 1000) + 15); }
   loop();
   document.addEventListener("visibilitychange",function(){if(!document.hidden)tick();});
+})();
+</script>
+<script>
+/* Last Z YouTube 2026 Final Countdown notice: deadline Jan 1, 2027 00:00 Apocalypse Time (UTC-2) = 02:00 UTC. */
+(function(){
+  var box=document.getElementById("yt-countdown");
+  if(!box)return;
+  var KEY="vhdu-yt-countdown-dismissed";
+  try{if(localStorage.getItem(KEY)==="1"){box.hidden=true;return;}}catch(e){}
+  var deadline=Date.UTC(2027,0,1,2,0,0);
+  if(Date.now()>=deadline){
+    box.classList.add("is-expired");
+    var t=box.querySelector("[data-notice-title]"),s=box.querySelector("[data-notice-state]");
+    if(t)t.textContent="Last Z YouTube 2026 Final Countdown — event ended";
+    if(s)s.textContent="This event ended on Jan 1, 2027 at 00:00 Apocalypse Time (Dec 31, 2026, 8:00 PM Central).";
+  }
+  var b=box.querySelector(".notice-close");
+  if(b)b.addEventListener("click",function(){box.hidden=true;try{localStorage.setItem(KEY,"1");}catch(e){}});
 })();
 </script>
 </body>
