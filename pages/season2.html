@@ -201,6 +201,32 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem
   .yt-frame.yt-short a{position:absolute;inset:0;display:block}
   .yt-frame.yt-short img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
   .yt-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:3.4rem;height:2.4rem;border-radius:.7rem;background:#ff0033dd;color:#fff;font-size:1.2rem;padding-left:.15rem;box-shadow:0 2px 10px #000a}
+
+  /* State 788 orders — Dec 30, 2026 */
+  .state-orders{min-width:0;margin:1rem 0 1.15rem;padding:clamp(.65rem,2.5vw,1.35rem);border:1px solid #916747;border-top:3px solid var(--gold);border-radius:.85rem;background:var(--card);overflow-wrap:break-word}
+  .state-orders #state788-orders-h{margin:.25rem 0 .85rem;color:var(--gold);line-height:1.25;font-size:clamp(1.25rem,2.6vw,1.65rem)}
+  .state-orders .orders-letter{margin:0;padding:clamp(.65rem,2vw,1.1rem);background:var(--panel);border:1px solid var(--line);border-radius:.72rem}
+  .state-orders .orders-letter+.orders-letter{margin-top:.85rem}
+  .state-orders .orders-author{margin:0;color:var(--muted);font-size:.92rem}
+  .state-orders .orders-author strong{color:var(--text)}
+  .state-orders h4{margin:.2rem 0 .55rem;color:var(--gold);font-size:1.12rem;line-height:1.3}
+  .state-orders .orders-letter>p:not(.orders-author){margin:.55rem 0 .85rem}
+  .state-orders ol.orders-flow{list-style:none;padding:0;margin:.85rem 0 0;display:grid;gap:0;grid-template-columns:minmax(0,1fr)}
+  .state-orders ol.orders-flow li{min-width:0;margin:0;padding:0;display:flex;flex-direction:column}
+  .state-orders .orders-step{flex:1;min-width:0;display:flex;align-items:flex-start;gap:.6rem;padding:.6rem .7rem;background:var(--card);border:1px solid var(--line);border-radius:.6rem;font-size:.95rem;line-height:1.4}
+  .state-orders .orders-step>div>span{display:block;color:var(--muted);margin-top:.15rem}
+  .state-orders .orders-step strong{color:var(--text)}
+  .state-orders .orders-num{display:grid;place-items:center;flex:none;width:1.65rem;height:1.65rem;border-radius:.4rem;border:1px solid #916747;color:var(--gold);font-weight:800;font-size:.85rem}
+  .state-orders ol.orders-flow li:not(:last-child)::after{content:"↓";content:"↓" / "";display:block;flex:none;text-align:center;color:var(--gold);font-size:1.25rem;font-weight:800;line-height:1.45rem}
+  .state-orders .orders-letter>p.orders-repeat{margin:.6rem 0 .85rem;text-align:center;color:var(--gold);font-weight:750;font-size:.95rem}
+  .state-orders .orders-quote{margin:.85rem 0 0;padding:.65rem .85rem;border-left:4px solid var(--gold);border-radius:.35rem;background:var(--card);color:var(--gold);font-weight:700}
+  @media(min-width:60rem){
+    .state-orders ol.orders-flow{grid-template-columns:repeat(5,minmax(0,1fr));gap:1.5rem}
+    .state-orders ol.orders-flow li{position:relative}
+    .state-orders .orders-step{flex-direction:column;gap:.4rem;padding:.65rem .6rem}
+    .state-orders ol.orders-flow li:not(:last-child)::after{content:"→";content:"→" / "";position:absolute;right:-1.5rem;top:50%;transform:translateY(-50%);width:1.5rem;line-height:1.5rem}
+  }
+  section.state-orders{background:linear-gradient(160deg,#171b2b,#131624)}
 </style>
 </head>
 <body>
@@ -246,6 +272,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem
 
 <nav aria-label="Season 2 guide sections">
   <a class="home" href="../index.html">← Playbook</a>
+  <a href="#state788-orders">📜 State 788 Orders</a>
   <a href="#video">Video</a>
   <a href="#overview">Overview</a>
   <a href="#grouping">Grouping</a>
@@ -288,6 +315,41 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem
     </div>
   </details>
 </aside>
+
+<section id="state788-orders" class="state-orders" aria-labelledby="state788-orders-h">
+    <p class="notice-kicker">From State 788 leadership • Kult alliance</p>
+    <h2 id="state788-orders-h">📜 State 788 Orders — <span style="white-space:nowrap">Dec&nbsp;30, 2026</span></h2>
+    <article class="box orders-letter">
+      <p class="orders-author">President <strong>[Kult]Rayyan Kvet</strong> • <time datetime="2026-12-30">Dec 30, 2026</time></p>
+      <h4>Season 2? What to do?</h4>
+      <p><strong>Main priority: Virus Resistance.</strong> It decides which levels of Frostbanes and Leopards you can kill.</p>
+      <ol class="orders-flow" aria-label="Virus Resistance upgrade cycle">
+          <li><div class="orders-step"><span class="orders-num" aria-hidden="true">1</span><div><strong>Hunt Frostbanes</strong><span>Collect <strong>Frostcores</strong>.</span></div></div></li>
+          <li><div class="orders-step"><span class="orders-num" aria-hidden="true">2</span><div><strong>Upgrade Greenhouses</strong><span>Use Frostcores. Greenhouses produce <strong>Iceblooms</strong>.</span></div></div></li>
+          <li><div class="orders-step"><span class="orders-num" aria-hidden="true">3</span><div><strong>Upgrade Biolabs</strong><span>Use Iceblooms and more Frostcores.</span></div></div></li>
+          <li><div class="orders-step"><span class="orders-num" aria-hidden="true">4</span><div><strong>Raise Virus Resistance</strong><span>Upgrading Biolabs increases your Virus Resistance.</span></div></div></li>
+          <li><div class="orders-step"><span class="orders-num" aria-hidden="true">5</span><div><strong>Take on higher levels</strong><span>Fight higher-level Frostbanes and Leopards. Higher-level Frostbanes give resources to keep upgrading.</span></div></div></li>
+      </ol>
+      <p class="orders-repeat">↻ Repeat the cycle</p>
+      <ul>
+        <li><strong>Keep your Greenhouses and Biolabs at the same level.</strong> Upgrade them evenly instead of focusing entirely on one building.</li>
+        <li><strong>Use your EXP on the Support Mastery Tree.</strong> This means EXP from first kills on Frostbanes and Leopards and from seasonal building upgrades.</li>
+        <li><strong>Don't worry too much about Military Combat buildings for now.</strong> Focus on those later.</li>
+        <li>Start Season 2 with your Biolabs, Greenhouses and Virus Resistance. The more resistance you have, the higher-level enemies you can kill and the faster you progress.</li>
+      </ul>
+      <blockquote class="callout orders-quote">“Keep upgrading and repeating the cycle!”</blockquote>
+    </article>
+    <article class="box orders-letter">
+      <p class="orders-author">Vice President <strong>[Kult]TheBlackhand</strong> • <time datetime="2026-12-30">Dec 30, 2026</time></p>
+      <h4>Winter has arrived!</h4>
+      <ul>
+        <li>The enemy server is still directly targeting <strong>our trucks</strong> to beat us for invasion rights.</li>
+        <li><strong>Guard your own trucks well</strong> and use <strong>all your looting attempts</strong> to max our points.</li>
+        <li>Take the fight to the enemy's <strong>capital grounds</strong> instead of ruining our new snow with tank treads and dead troops.</li>
+      </ul>
+      <blockquote class="callout orders-quote">“Stay warm 788”</blockquote>
+    </article>
+  </section>
 
 <section class="mv" id="video" aria-labelledby="video-h">
   <div class="mv-frame">
@@ -436,6 +498,7 @@ footer{text-align:center;color:var(--muted);font-size:.85rem;padding:1.5rem 1rem
     <li>Those creeps <strong>carry viruses</strong>. Without enough virus resistance, your troop attack power drops a lot.</li>
     <li>The <strong>Bio Lab</strong> boosts virus resistance, so you can take down these creeps more easily.</li>
   </ul>
+  <p>The President’s letter confirms that Virus Resistance decides which levels of Frostbanes and Leopards you can kill. See <a href="#state788-orders">State 788 Orders</a> for the Frostcore upgrade cycle.</p>
 </section>
 
 <section id="hunting">
