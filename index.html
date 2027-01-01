@@ -161,6 +161,8 @@
   .glossary div{padding:.65rem .8rem;border:1px solid var(--line);border-radius:.55rem;background:var(--panel)}
   dt{color:var(--gold);font-weight:700}dd{margin:0;color:var(--muted)}
   .fast-link{color:var(--gold);border-color:#976b53}
+  nav a.nye-tab{color:#1a0c10;background:linear-gradient(180deg,#fff8e4,#f0c56a);border-color:#c4162a;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px #ff4d5e88}
+  nav a.nye-tab:hover{background:linear-gradient(180deg,#fffdf4,#ffd397);border-color:#ff4d5e;color:#1a0c10}
   nav a.saloon-tab{color:#1a0c10;background:linear-gradient(180deg,#fff8e4,#f0c56a);border-color:#c4162a;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px #ff4d5e88}
   nav a.saloon-tab:hover{background:linear-gradient(180deg,#fffdf4,#ffd397);border-color:#ff4d5e;color:#1a0c10}
   nav a.iron-tab{color:#1a0c10;background:linear-gradient(180deg,#fff8e4,#f0c56a);border-color:#c4162a;font-weight:800;letter-spacing:.02em;box-shadow:inset 0 0 0 1px #ff4d5e88}
@@ -188,7 +190,7 @@
   .brief-steps p{font-size:.95rem;margin:.12rem 0 0;color:var(--muted)}
   .field-label{display:block;font-weight:700;margin:.5rem 0 .2rem}
   textarea{display:block;width:100%;min-height:11rem;resize:vertical;background:var(--panel);border:1px solid var(--line);color:var(--text);padding:.75rem;border-radius:.55rem;font:inherit}
-  #mailCopyStatus,#svsCopyStatus,#ironCopyStatus,#saloonCopyStatus{margin-left:.45rem}
+  #mailCopyStatus,#svsCopyStatus,#ironCopyStatus,#saloonCopyStatus,#nyeCopyStatus{margin-left:.45rem}
   #svsMail{min-height:19rem}
  
   .farm-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:1rem}
@@ -282,14 +284,14 @@
   .clip .go{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.5rem;min-height:3.2rem;padding:.6rem 1.3rem;border-radius:999px;border:2px solid #ffe9a8;background:linear-gradient(180deg,#ff4d5e,#c4162a);font:800 1.05rem/1 inherit;font-family:inherit;box-shadow:0 6px 24px #000c;white-space:nowrap}
   .clip .play:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
   .clip figcaption{padding:.6rem .8rem;font-size:.9rem;background:#150e13;color:var(--muted)}
-  /* Saloon prologue and Iron Against the Ice players */
-  #saloon-server-788,#iron-against-the-ice{scroll-margin-top:.85rem;border-color:#c4162a;background:linear-gradient(165deg,#3a1522 0%,var(--card) 48%)}
-  #saloon-server-788:target,#iron-against-the-ice:target{border-color:#ffd397}
-  @media(min-width:64rem){#saloon-server-788,#iron-against-the-ice{scroll-margin-top:4.25rem}}
-  #saloon-server-788 h2,#iron-against-the-ice h2{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;color:var(--text)}
+  /* New Year's Eve, Saloon prologue, and Iron Against the Ice players */
+  #new-years-eve-2027,#saloon-server-788,#iron-against-the-ice{scroll-margin-top:.85rem;border-color:#c4162a;background:linear-gradient(165deg,#3a1522 0%,var(--card) 48%)}
+  #new-years-eve-2027:target,#saloon-server-788:target,#iron-against-the-ice:target{border-color:#ffd397}
+  @media(min-width:64rem){#new-years-eve-2027,#saloon-server-788,#iron-against-the-ice{scroll-margin-top:4.25rem}}
+  #new-years-eve-2027 h2,#saloon-server-788 h2,#iron-against-the-ice h2{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .7rem;color:var(--text)}
   .iron-badge,.saloon-badge{display:inline-flex;align-items:center;min-height:1.7em;padding:.14rem .62rem;border-radius:99px;background:linear-gradient(180deg,#ff4d5e,#c4162a);color:#fff;border:1px solid #ffe9a8;font-size:.62em;font-weight:800;letter-spacing:.08em;line-height:1.2;text-shadow:none;box-shadow:inset 0 0 0 1px #ffd39755}
   .news-sep{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  #saloon-server-788 .news-name,#iron-against-the-ice .news-name{color:var(--gold)}
+  #new-years-eve-2027 .news-name,#saloon-server-788 .news-name,#iron-against-the-ice .news-name{color:var(--gold)}
   .news-player{margin:.35rem 0 .7rem;border:1px solid #ffd397;border-radius:.8rem;overflow:hidden;background:#000;box-shadow:0 10px 28px #0008}
   .news-player video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000;object-fit:contain}
   .news-credit{margin:0 0 .85rem;padding:.75rem .9rem;border:1px solid var(--line);border-radius:.6rem;background:#120c10;color:var(--text);font-size:1.02rem;line-height:1.5;text-shadow:none}
@@ -297,8 +299,8 @@
   .news-share{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:.45rem .75rem;margin:0}
   .news-share .btn{margin:0}
   .news-live{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-  #ironCopyStatus.note,#saloonCopyStatus.note{font-weight:800;color:var(--gold);text-shadow:none}
-  html.vid #saloon-server-788,html.vid #iron-against-the-ice{background:#2a1218d0}
+  #ironCopyStatus.note,#saloonCopyStatus.note,#nyeCopyStatus.note{font-weight:800;color:var(--gold);text-shadow:none}
+  html.vid #new-years-eve-2027,html.vid #saloon-server-788,html.vid #iron-against-the-ice{background:#2a1218d0}
   html.vid .news-credit,html.vid .iron-badge,html.vid .saloon-badge,html.vid .news-player{text-shadow:none}
   .saga{margin:.9rem 0 0;padding:.75rem .9rem;border-left:4px solid var(--gold);background:#2a1820;border-radius:.35rem;font-weight:800;color:var(--gold);font-size:1.08rem}
   .family{margin:1rem auto;max-width:46rem;border:1px solid var(--line);border-radius:.8rem;overflow:hidden;background:#150e13}
@@ -500,6 +502,7 @@
 </header>
 
 <nav aria-label="Playbook sections">
+  <a class="fast-link nye-tab" href="#new-years-eve-2027">VHDU Saloon 788 New Year's Eve 2027</a>
   <a class="fast-link saloon-tab" href="#saloon-server-788">VHDU Saloon Server 788</a>
   <a class="fast-link iron-tab" href="#iron-against-the-ice">Iron Against the Ice</a>
   <a href="#rule">Rule</a>
@@ -558,6 +561,28 @@
     </div>
   </details>
 </aside>
+
+<section id="new-years-eve-2027">
+  <div class="section-head">
+    <svg class="h-icon" aria-hidden="true"><use href="#i-star"/></svg>
+    <div>
+      <p class="eyebrow">Happy New Year</p>
+      <h2>VHDU Saloon 788 New Year's Eve 2027</h2>
+    </div>
+  </div>
+  <p class="note">Tap play. The sound is on.</p>
+  <div class="news-player">
+    <video id="nye2027Video" controls playsinline preload="metadata" poster="assets/vhdu-saloon-788-new-years-eve-2027.jpg?v=1" src="assets/vhdu-saloon-788-new-years-eve-2027.mp4?v=1" width="1280" height="720" aria-label="VHDU Saloon 788 New Year's Eve 2027">
+      Your browser cannot play this video.
+    </video>
+  </div>
+  <p class="news-credit">Real alliance chat, Dec 30-31. Keys in the bowl, the VHDU Bachelorette on the Saloon TV, and a milk toast into 2027. Happy New Year, VHDU! #OfficialLastZSurvivalShooter</p>
+  <p class="news-credit"><strong>Video by MOVIE MAKER</strong> • Vampire Hunters D University (VHDU) Alliance Media</p>
+  <p class="news-share">
+    <button class="btn" id="copyNyeLink" type="button">Copy Direct Link</button>
+    <span class="news-live" id="nyeCopyStatus" role="status" aria-live="polite"></span>
+  </p>
+</section>
 
 <section id="saloon-server-788">
   <div class="section-head">
@@ -1172,7 +1197,7 @@ We are stronger when we work together.</textarea>
     <a href="https://discord.gg/xt7Mxvzs3h" target="_blank" rel="noopener noreferrer"><svg class="dc-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M19.3 5.4A17 17 0 0 0 15.1 4l-.5 1a15.6 15.6 0 0 0-5.2 0l-.5-1a17 17 0 0 0-4.2 1.4A17.6 17.6 0 0 0 1.6 17.3a17.2 17.2 0 0 0 5.2 2.6l1.1-1.7a11 11 0 0 1-1.7-.8l.4-.3a12.3 12.3 0 0 0 10.8 0l.4.3a11 11 0 0 1-1.7.8l1.1 1.7a17.2 17.2 0 0 0 5.2-2.6 17.5 17.5 0 0 0-3.1-11.9zM8.5 14.8c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1zm7 0c-1 0-1.9-1-1.9-2.1s.8-2.1 1.9-2.1 1.9 1 1.9 2.1-.8 2.1-1.9 2.1z"/></svg>Discord: VHDU Saloon</a>
     <a href="https://www.youtube.com/@thebardchat" target="_blank" rel="noopener noreferrer"><svg class="yt-ico" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.3V8.7l6 3.3z"/></svg>YouTube: @thebardchat</a>
   </div>
-  <p>Last updated: <span id="updated">Dec 30, 2026</span></p>
+  <p>Last updated: <span id="updated">Jan 1, 2027</span></p>
 </footer>
 
 <script>
@@ -1296,7 +1321,7 @@ We are stronger when we work together.</textarea>
   // One soundtrack at a time. A playing clip pauses the background trailer and any other clip.
   function contentVideos(){
     var list=[];
-    ['saloonServer788Video','ironAgainstTheIceVideo','trailer'].forEach(function(id){
+    ['nye2027Video','saloonServer788Video','ironAgainstTheIceVideo','trailer'].forEach(function(id){
       var v=document.getElementById(id);
       if(v)list.push(v);
     });
@@ -1329,6 +1354,7 @@ We are stronger when we work together.</textarea>
     v.addEventListener('ended',function(){resumeTrailerIfIdle(v);});
   }
 
+  watchContentVideo(document.getElementById('nye2027Video'));
   watchContentVideo(document.getElementById('saloonServer788Video'));
   watchContentVideo(document.getElementById('ironAgainstTheIceVideo'));
   watchContentVideo(document.getElementById('trailer'));
@@ -1384,6 +1410,7 @@ We are stronger when we work together.</textarea>
       }else fallbackCopy();
     });
   }
+  bindCopyLink('copyNyeLink','nyeCopyStatus','https://thebardchat.github.io/vhdu-playbook/#new-years-eve-2027');
   bindCopyLink('copySaloonLink','saloonCopyStatus','https://thebardchat.github.io/vhdu-playbook/#saloon-server-788');
   bindCopyLink('copyIronLink','ironCopyStatus','https://thebardchat.github.io/vhdu-playbook/#iron-against-the-ice');
 
@@ -1420,7 +1447,7 @@ We are stronger when we work together.</textarea>
       var words=raw.replace(/[^a-z0-9\s'-]/g,' ').split(/\s+/).filter(Boolean),hits=[];
       // Shortcuts: skip filler words, and let common short names find the right section.
       var skip=' a an the how do does did i to my is are what whats when where why who can we of in for on and you it should get me us our be this that with or if someone anyone people player players '.split(' ');
-      var alias={tp:['teleport'],tele:['teleport'],portal:['teleport'],relocate:['teleport'],vw:['volcano'],svs:['svs'],avs:['duel'],hq:['hq'],base:['hq'],bubble:['shield'],tank:['tanks'],mud:['mud'],grass:['grass'],join:['join','recruit'],recruit:['recruit'],help:['rule','new player'],start:['new player'],begin:['new player'],newbie:['new player'],rules:['rule'],mail:['mail'],zs:['zombie siege'],eb:['enemy buster'],buster:['enemy buster'],claim:['claim all'],chopper:['chopper'],radar:['radar','stash'],clip:['clip','zombie siege'],video:['clip','zombie siege','trailer','iron against the ice','vhdu saloon server 788'],watch:['clip','zombie siege','iron against the ice','vhdu saloon server 788'],saga:['saga'],handbook:['handbook'],guide:['guide','handbook'],guides:['guide','handbook'],kick:['kick'],siege:['zombie siege'],times:['time'],reset:['reset'],points:['points','point'],cheetah:['cheetah'],plugin:['cheetah','plugin'],plugins:['cheetah','plugin'],star:['cheetah','star-up'],fodder:['cheetah','fodder'],armored:['cheetah'],vehicle:['cheetah'],iron:['iron against the ice'],ice:['iron against the ice'],winter:['iron against the ice','winter'],music:['iron against the ice'],saloon:['vhdu saloon server 788'],prologue:['vhdu saloon server 788'],blizzard:['vhdu saloon server 788']};
+      var alias={tp:['teleport'],tele:['teleport'],portal:['teleport'],relocate:['teleport'],vw:['volcano'],svs:['svs'],avs:['duel'],hq:['hq'],base:['hq'],bubble:['shield'],tank:['tanks'],mud:['mud'],grass:['grass'],join:['join','recruit'],recruit:['recruit'],help:['rule','new player'],start:['new player'],begin:['new player'],newbie:['new player'],rules:['rule'],mail:['mail'],zs:['zombie siege'],eb:['enemy buster'],buster:['enemy buster'],claim:['claim all'],chopper:['chopper'],radar:['radar','stash'],clip:['clip','zombie siege'],video:['clip','zombie siege','trailer','iron against the ice','vhdu saloon server 788','new year'],watch:['clip','zombie siege','iron against the ice','vhdu saloon server 788','new year'],saga:['saga'],handbook:['handbook'],guide:['guide','handbook'],guides:['guide','handbook'],kick:['kick'],siege:['zombie siege'],times:['time'],reset:['reset'],points:['points','point'],cheetah:['cheetah'],plugin:['cheetah','plugin'],plugins:['cheetah','plugin'],star:['cheetah','star-up'],fodder:['cheetah','fodder'],armored:['cheetah'],vehicle:['cheetah'],iron:['iron against the ice'],ice:['iron against the ice'],winter:['iron against the ice','winter'],music:['iron against the ice'],saloon:['vhdu saloon server 788'],prologue:['vhdu saloon server 788'],blizzard:['vhdu saloon server 788'],nye:['new year'],bachelorette:['new year']};
       var terms=words.filter(function(w){return skip.indexOf(w)<0;});
       if(!terms.length)terms=words;
       var groups=terms.map(function(w){
